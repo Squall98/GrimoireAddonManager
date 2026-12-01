@@ -33,6 +33,9 @@ end
 
 function FM.estModifiee(nom) return FM.modifs(nom) ~= nil end
 
+-- L'add-on a-t-il une fiche ? Il faut une fiche ET un résumé (une fiche vidée en jeu compte comme « sans fiche »).
+function FM.aFiche(e) return e.fiche ~= nil and FM.champ(e.nom, "resume") ~= "" end
+
 -- Texte d'un champ : la version modifiée d'abord, sinon celle du fichier ("" si rien).
 function FM.champ(nom, champ)
 	local m = FM.modifs(nom)
@@ -163,12 +166,11 @@ function FM.doublonsActifs(e)
 		vus[d] = { nom = d, titre = autre.titre, texte = texte }
 		res[#res + 1] = vus[d]
 	end
-	local code = ns.Langue.codeFiche()
 	for _, bloc in ipairs(ns.donnees.doublons or {}) do
 		local dedans = false
 		for _, n in ipairs(bloc.entre) do if n == e.nom then dedans = true end end
 		if dedans then
-			for _, n in ipairs(bloc.entre) do ajouter(n, bloc[code] or bloc.en) end
+			for _, n in ipairs(bloc.entre) do ajouter(n, ns.Doublons.texte(bloc, "texte")) end
 		end
 	end
 	if e.fiche then for _, d in ipairs(e.fiche.doublons or {}) do ajouter(d) end end
@@ -181,13 +183,18 @@ function FM.badges(e)
 	local function b(id) res[#res + 1] = ns.T("badge." .. id) end
 	if e.moi then b("moi") end
 	if e.inutile then b("inutile") end
-	if #FM.doublonsActifs(e) > 0 and ns.Liste.actif(e.nom) then b("doublon") end
+	if #FM.doublonsActifs(e) > 0 and ns.Liste.actif(e.nom) then
+		res[#res + 1] = ns.Doublons.marque() .. " " .. ns.T("badge.doublon")
+	elseif #ns.Doublons.pairesDe(e.nom) > 0 then
+		res[#res + 1] = ns.Doublons.marque() .. " " .. ns.T("badge.doublon_connu")
+	end
 	if ns.Liste.actif(e.nom) then
 		for _, d in ipairs(FM.dependances(e)) do
 			if d.etat ~= "actif" then b("dependance") break end
 		end
 	end
-	if not e.fiche then b("sans_fiche") end
+	if not FM.aFiche(e) then b("sans_fiche") end
+	if e.fiche and e.fiche.importee then b("importee") end
 	if FM.estModifiee(e.nom) then b("perso") end
 	if FM.note(e.nom) ~= "" then b("note") end
 	return res

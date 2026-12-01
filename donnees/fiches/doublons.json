@@ -1,69 +1,222 @@
 {
- "version": 1,
+ "version": 2,
+ "conseils": ["choix", "les_deux"],
  "doublons": [
   {
-   "entre": [
-    "BetterFishing",
-    "FishyWashy"
-   ],
-   "fr": "Deux aides à la pêche : en garder une seule activée.",
-   "en": "Two fishing helpers: keep only one enabled."
+   "id": "peche",
+   "entre": ["BetterFishing", "FishyWashy"],
+   "conseil": "FishyWashy",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["https://www.curseforge.com/wow/addons/better-fishing", "https://github.com/veiset/fishywashy", "code des deux add-ons installés"],
+   "fr": {
+    "texte": "Deux aides à la pêche (double-clic pour lancer, son du bouchon plus fort) : en garder une seule activée.",
+    "pourquoi": "FishyWashy fait presque tout ce que fait Better Fishing (lancer au double-clic ou à une touche, ferrer au clic droit sans viser le bouchon, son plus fort, butin automatique) et ajoute les appâts, les statistiques et Lévitation. Les deux prennent le double-clic : un seul à la fois.",
+    "plus": {
+     "BetterFishing": "Cache les noms et barres de vie des PNJ pendant la pêche, permet le double-clic même à dos de monture, et lance puis ferre avec la même touche (ciblage doux).",
+     "FishyWashy": "Pose tout seul le meilleur appât avant de lancer, relance Lévitation pour les prêtres, garde le son en arrière-plan, statistiques de pêche (session, total, zones, butin)."
+    }
+   },
+   "en": {
+    "texte": "Two fishing helpers (double-click to cast, louder bobber): keep only one enabled.",
+    "pourquoi": "FishyWashy does almost everything Better Fishing does (cast with a double-click or a key, reel in with right-click without aiming at the bobber, louder splash, auto loot) and adds bait, statistics and Levitate. Both take the double-click: only one at a time.",
+    "plus": {
+     "BetterFishing": "Hides NPC names and health bars while fishing, allows the double-click while mounted, and casts then hooks with the same key (soft targeting).",
+     "FishyWashy": "Applies the best bait by itself before casting, recasts Levitate for priests, keeps sound on in the background, fishing statistics (session, total, zones, loot)."
+    }
+   }
   },
   {
-   "entre": [
-    "RXPGuides",
-    "ZygorGuidesViewerForever"
-   ],
-   "fr": "Deux guides de leveling : un seul à la fois.",
-   "en": "Two leveling guides: only one at a time."
+   "id": "guides",
+   "entre": ["RXPGuides", "ZygorGuidesViewerForever"],
+   "conseil": "choix",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["https://shop.restedxp.com/forever/", "https://zygorguides.com/forever", "https://zygorguides.com/blog/zygors-world-of-warcraft-forever-guides-are-now-available/"],
+   "fr": {
+    "texte": "Deux guides de leveling : un seul actif à la fois.",
+    "pourquoi": "Au choix : RestedXP Guides et Zygor Guide Viewer (Forever) affichent chacun des étapes et une flèche ; les deux ensemble se gênent. Garde-les pour comparer, mais n'en active qu'un à la fois.",
+    "plus": {
+     "RXPGuides": "Itinéraires de leveling rapides par classe, achat unique (niveaux 1 à 20 gratuits).",
+     "ZygorGuidesViewerForever": "Guides Forever avec l'abonnement Zygor Elite (obligatoire) ; en plus : conseiller de talents, système de voyage, guides de donjons."
+    }
+   },
+   "en": {
+    "texte": "Two leveling guides: only one enabled at a time.",
+    "pourquoi": "Your choice: RestedXP Guides and Zygor Guide Viewer (Forever) each show steps and an arrow; both together get in each other's way. Keep both to compare, but enable only one at a time.",
+    "plus": {
+     "RXPGuides": "Fast class leveling routes, one-time purchase (levels 1 to 20 free).",
+     "ZygorGuidesViewerForever": "Forever guides with the Zygor Elite subscription (required); also: talent advisor, travel system, dungeon guides."
+    }
+   }
   },
   {
-   "entre": [
-    "ForeverDungeonJournal",
-    "NaowhForever_DungeonJournal"
-   ],
-   "fr": "Même journal de donjons ; DungeonJournal est désactivé exprès.",
-   "en": "Same dungeon journal; DungeonJournal is disabled on purpose."
+   "id": "journal",
+   "entre": ["ForeverDungeonJournal", "NaowhForever_DungeonJournal"],
+   "conseil": "NaowhForever_DungeonJournal",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["https://www.curseforge.com/wow/addons/dungeonjournal", "https://github.com/naowh-gaming/NaowhForever"],
+   "fr": {
+    "texte": "Deux journaux de donjons (boss, butin, quêtes) : un seul suffit.",
+    "pourquoi": "Naowh Forever: Dungeon Journal montre la même chose que DungeonJournal (boss, butin, quêtes de chaque donjon) et ajoute ton BiS, des conseils par boss et tes victoires. DungeonJournal peut rester désactivé.",
+    "plus": {
+     "ForeverDungeonJournal": "Donneurs de quêtes placés sur la carte et mode « RPG » sans spoiler (pages débloquées après le dernier boss) ; /dj.",
+     "NaowhForever_DungeonJournal": "Marque ton équipement BiS dans le butin, conseils par boss, nombre de victoires, carte des boss ; /nfdj."
+    }
+   },
+   "en": {
+    "texte": "Two dungeon journals (bosses, loot, quests): one is enough.",
+    "pourquoi": "Naowh Forever: Dungeon Journal shows the same as DungeonJournal (bosses, loot and quests of every dungeon) and adds your BiS, boss tips and kill counts. DungeonJournal can stay disabled.",
+    "plus": {
+     "ForeverDungeonJournal": "Quest givers placed on the map and a spoiler-free 'RPG' mode (pages unlocked after the last boss); /dj.",
+     "NaowhForever_DungeonJournal": "Marks your BiS gear in the loot, boss tips, kill counts, boss map; /nfdj."
+    }
+   }
   },
   {
-   "entre": [
-    "WhatsTraining",
-    "NaowhForever_Training"
-   ],
-   "fr": "Même liste de sorts à apprendre ; What's Training est désactivé exprès.",
-   "en": "Same list of spells to learn; What's Training is disabled on purpose."
+   "id": "entrainement",
+   "entre": ["WhatsTraining", "NaowhForever_Training"],
+   "conseil": "NaowhForever_Training",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["https://www.curseforge.com/wow/addons/whats-training", "https://github.com/naowh-gaming/NaowhForever"],
+   "fr": {
+    "texte": "Deux listes des sorts à apprendre chez le maître : une seule suffit.",
+    "pourquoi": "Naowh Forever: Training Planner montre aussi ce que tu peux apprendre et combien ça coûte, et ajoute le maître le plus proche, la suite jusqu'au 60 et des builds de talents. What's Training? peut rester désactivé.",
+    "plus": {
+     "WhatsTraining": "Un onglet dans le grimoire, le total à payer par section, masquer un sort d'un clic droit ; sur Forever : recettes de métiers et maîtres d'armes.",
+     "NaowhForever_Training": "Maître le plus proche, sorts des niveaux suivants jusqu'au 60, builds de talents ; /nftraining."
+    }
+   },
+   "en": {
+    "texte": "Two lists of spells to learn at the trainer: one is enough.",
+    "pourquoi": "Naowh Forever: Training Planner also shows what you can learn and what it costs, and adds the nearest trainer, the road to 60 and talent builds. What's Training? can stay disabled.",
+    "plus": {
+     "WhatsTraining": "A tab in the spellbook, the total cost per section, hide a spell with a right-click; on Forever: profession recipes and weapon trainers.",
+     "NaowhForever_Training": "Nearest trainer, spells of the next levels up to 60, talent builds; /nftraining."
+    }
+   }
   },
   {
-   "entre": [
-    "Details_TinyThreat",
-    "NaowhForever_Combat"
-   ],
-   "fr": "Deux compteurs de menace.",
-   "en": "Two threat meters."
+   "id": "menace",
+   "entre": ["Details_TinyThreat", "NaowhForever_Combat"],
+   "conseil": "NaowhForever_Combat",
+   "un_seul": false,
+   "verifie": "2026-11-19",
+   "sources": ["https://github.com/naowh-gaming/NaowhForever", "https://mein-mmo.de/en/wow-forever-addons-the-10-most-important-mods-and-how-to-install-them,1593699/6/"],
+   "fr": {
+    "texte": "Deux compteurs de menace : n'en afficher qu'un.",
+    "pourquoi": "Garde Naowh Forever: Combat (il a bien d'autres outils) ; son Threat Meter classe le groupe et prévient avant de prendre l'aggro. Pour n'avoir qu'un compteur : désactive Details!: Tiny Threat, ou coupe le Threat Meter dans les modules de Naowh Forever: Combat si tu préfères la menace dans la fenêtre de Details!.",
+    "plus": {
+     "Details_TinyThreat": "La menace dans une fenêtre de Details! (menu Plugins de la roue orange) : pourcentage ou valeur, seuils 110 % / 130 %, cible ou focalisation ; /tinythreat.",
+     "NaowhForever_Combat": "Threat Meter avec alerte avant de prendre l'aggro, plus barre de consommables, swing timer, PvP, debuffs de raid, mana du druide, bénédictions… (un interrupteur par module)."
+    }
+   },
+   "en": {
+    "texte": "Two threat meters: show only one.",
+    "pourquoi": "Keep Naowh Forever: Combat (it has many other tools); its Threat Meter ranks the group and warns before you pull aggro. To have only one meter: disable Details!: Tiny Threat, or turn off the Threat Meter in the Naowh Forever: Combat modules if you prefer threat inside the Details! window.",
+    "plus": {
+     "Details_TinyThreat": "Threat inside a Details! window (Plugins menu of the orange cogwheel): percent or value, 110% / 130% thresholds, target or focus; /tinythreat.",
+     "NaowhForever_Combat": "Threat Meter with a warning before you pull aggro, plus consumable bar, swing timer, PvP, raid debuffs, druid mana, blessings... (one switch per module)."
+    }
+   }
   },
   {
-   "entre": [
-    "Auctionator",
-    "NaowhForever_Market"
-   ],
-   "fr": "Deux aides à la vente à l'HV : l'un ou l'autre suffit.",
-   "en": "Two AH selling helpers: either is enough."
+   "id": "hv",
+   "entre": ["Auctionator", "NaowhForever_Market"],
+   "conseil": "choix",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["https://addons.wago.io/addons/auctionator", "https://github.com/naowh-gaming/NaowhForever"],
+   "fr": {
+    "texte": "Deux aides à l'hôtel des ventes : l'une ou l'autre suffit.",
+    "pourquoi": "Au choix : pour vendre vite, Naowh Forever: The Market suffit (sacs triés par valeur, prix un peu sous les autres, mise en vente d'un clic). Pour acheter et suivre les prix, Auctionator va plus loin ; ForeverGuide s'en sert aussi pour les prix. Un seul panneau à la fois à l'HV.",
+    "plus": {
+     "Auctionator": "Listes d'achats, analyse complète des prix, prix dans les infobulles, historique, coût des composants d'artisanat, annulation des ventes battues ; /atr.",
+     "NaowhForever_Market": "Panneau à côté de l'HV du jeu, sacs triés par valeur, fenêtre Farm / Composants avec courbes de prix sur deux semaines."
+    }
+   },
+   "en": {
+    "texte": "Two auction house helpers: either one is enough.",
+    "pourquoi": "Your choice: to sell fast, Naowh Forever: The Market is enough (bags sorted by value, price just under the others, one-click posting). To buy and track prices, Auctionator goes further; ForeverGuide also uses it for prices. Only one panel at a time at the AH.",
+    "plus": {
+     "Auctionator": "Shopping lists, full price scan, prices in tooltips, history, crafting reagent costs, cancel undercut auctions; /atr.",
+     "NaowhForever_Market": "Panel beside the game's AH, bags sorted by value, Farm / Reagents window with two-week price charts."
+    }
+   }
   },
   {
-   "entre": [
-    "ForeverClassGuide",
-    "NaowhForever_Training"
-   ],
-   "fr": "Se recoupent en partie (quoi apprendre, talents).",
-   "en": "Partly overlap (what to learn, talents)."
+   "id": "classe",
+   "entre": ["ForeverClassGuide", "NaowhForever_Training"],
+   "conseil": "les_deux",
+   "un_seul": false,
+   "verifie": "2026-11-19",
+   "sources": ["https://www.curseforge.com/wow/addons/foreverguide", "https://github.com/naowh-gaming/NaowhForever"],
+   "fr": {
+    "texte": "Se recoupent en partie (quoi apprendre, talents).",
+    "pourquoi": "Les deux peuvent rester : ils se recoupent sur les talents et les sorts du maître, mais ForeverGuide couvre aussi la nourriture, le camp, les métiers et Legacy.",
+    "plus": {
+     "ForeverClassGuide": "Talents pas à pas du niveau 1 à 51, sorts du maître avec « à acheter / facultatif / à sauter », nourriture de buff, camp, métiers 1-300, points Legacy.",
+     "NaowhForever_Training": "Maître le plus proche et ce qu'il te reste à apprendre maintenant et jusqu'au 60."
+    }
+   },
+   "en": {
+    "texte": "Partly overlap (what to learn, talents).",
+    "pourquoi": "Both can stay: they overlap on talents and trainer spells, but ForeverGuide also covers food, campsite, professions and Legacy.",
+    "plus": {
+     "ForeverClassGuide": "Step-by-step talents from level 1 to 51, trainer spells marked 'buy / optional / skip', buff food, campsite, professions 1-300, Legacy points.",
+     "NaowhForever_Training": "Nearest trainer and what you still have to learn now and up to 60."
+    }
+   }
   },
   {
-   "entre": [
-    "ForeverSecrets",
-    "NaowhForever_Discovery"
-   ],
-   "fr": "Les livres de bibliothèque sont dans les deux.",
-   "en": "Library books are in both."
+   "id": "secrets",
+   "entre": ["ForeverSecrets", "NaowhForever_Discovery"],
+   "conseil": "les_deux",
+   "un_seul": false,
+   "verifie": "2026-11-19",
+   "sources": ["https://www.curseforge.com/wow/addons/foreversecrets", "https://github.com/naowh-gaming/NaowhForever"],
+   "fr": {
+    "texte": "Les livres de bibliothèque et le Cozy Sleeping Bag sont dans les deux.",
+    "pourquoi": "Les deux peuvent rester : ils se recoupent sur les livres de bibliothèque et le Cozy Sleeping Bag, mais ForeverSecrets a d'autres secrets et Naowh Forever: Discovery la liste des quêtes et les rares. Pour les livres, suis-en un seul.",
+    "plus": {
+     "ForeverSecrets": "Quêtes cachées et objets à collectionner ; livres avec coordonnées, captures et progression par personnage.",
+     "NaowhForever_Discovery": "Liste de toutes les quêtes par zone avec ta progression, rares marqués sur la carte avec alerte ; /nfdiscovery, /nfquests."
+    }
+   },
+   "en": {
+    "texte": "Library books and the Cozy Sleeping Bag are in both.",
+    "pourquoi": "Both can stay: they overlap on library books and the Cozy Sleeping Bag, but ForeverSecrets has other secrets and Naowh Forever: Discovery the quest list and rares. For the books, follow only one.",
+    "plus": {
+     "ForeverSecrets": "Hidden quests and collectibles; books with coordinates, screenshots and per-character progress.",
+     "NaowhForever_Discovery": "List of every quest by zone with your progress, rares marked on the map with an alert; /nfdiscovery, /nfquests."
+    }
+   }
+  },
+  {
+   "id": "spoken_books",
+   "entre": ["SpokenBooks", "Spoken"],
+   "conseil": "Spoken",
+   "un_seul": true,
+   "verifie": "2026-11-19",
+   "sources": ["SpokenBooks.toc installé"],
+   "fr": {
+    "texte": "Ancien dossier vide : Spoken Books est maintenant dans Spoken.",
+    "pourquoi": "Spoken lit déjà les livres (module Spoken_Readables). Spoken Books (now in Spoken) est un ancien dossier vide qui ne se charge jamais : il peut rester désactivé.",
+    "plus": {
+     "SpokenBooks": "Rien : ce dossier ne contient plus que son .toc.",
+     "Spoken": "Lit à voix haute les quêtes, discussions, lieux, livres et lettres ; /sp."
+    }
+   },
+   "en": {
+    "texte": "Old empty folder: Spoken Books is now part of Spoken.",
+    "pourquoi": "Spoken already reads books (Spoken_Readables module). Spoken Books (now in Spoken) is an old empty folder that never loads: it can stay disabled.",
+    "plus": {
+     "SpokenBooks": "Nothing: this folder only holds its .toc now.",
+     "Spoken": "Reads quests, gossip, places, books and letters aloud; /sp."
+    }
+   }
   }
  ]
 }

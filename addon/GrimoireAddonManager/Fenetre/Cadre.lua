@@ -109,15 +109,16 @@ function F.disposer()
 	liste:SetPoint("BOTTOMRIGHT", fiche, "BOTTOMLEFT", sansFiche and 0 or -d.ecart, 0)
 	if sansCats then cats:Hide() else cats:Show() end
 	if sansFiche then fiche:Hide() else fiche:Show() end
-	-- version mini : seulement l'essentiel (barre : recherche + Filtre + Options ; pied : Annuler + Recharger)
+	-- version mini : seulement l'essentiel (barre : recherche + Filtre ; pied : Annuler + Recharger ; Options en haut)
 	if F.toutActiver then
 		F.toutActiver:SetShown(not mini)
 		F.toutDesactiver:SetShown(not mini)
+		F.partage:SetShown(not mini)
 		F.texteAttente:ClearAllPoints()
 		if mini then
 			F.texteAttente:SetPoint("LEFT", F.pied, "LEFT", 10, 0)
 		else
-			F.texteAttente:SetPoint("LEFT", F.toutDesactiver, "RIGHT", 12, 0)
+			F.texteAttente:SetPoint("LEFT", F.partage, "RIGHT", 12, 0)
 		end
 		F.texteAttente:SetPoint("RIGHT", F.annuler, "LEFT", -8, 0)
 	end
@@ -134,10 +135,7 @@ local function construireEntete(f)
 	entete:SetHeight(d.hauteur_entete)
 	entete:SetPoint("TOPLEFT", f, "TOPLEFT", d.marge, -d.marge)
 	entete:SetPoint("TOPRIGHT", f, "TOPRIGHT", -d.marge, -d.marge)
-	entete:EnableMouse(true)
-	entete:RegisterForDrag("LeftButton")
-	entete:SetScript("OnDragStart", function() f:StartMoving() end)
-	entete:SetScript("OnDragStop", function() f:StopMovingOrSizing() memoriserPosition() end)
+	S.deplacable(entete, f, function() memoriserPosition() end)
 
 	local fond = entete:CreateTexture(nil, "BACKGROUND")
 	fond:SetAllPoints(entete)
@@ -170,7 +168,7 @@ local function construireEntete(f)
 	F.croix:Texte("x")
 	F.croix:SetScript("OnClick", function() F.fermer() end)
 
-	-- petit « ? » (antisèche des commandes), puis le bouton de mode à sa gauche
+	-- icône de l'antisèche des commandes, langue, mode, Options, puis Profils (de droite à gauche)
 	local avant = F.croix
 	if ns.AideFenetre then
 		F.boutonAide = ns.AideFenetre.brancher(entete, F.croix)
@@ -191,7 +189,26 @@ local function construireEntete(f)
 	F.boutonMode = S.bouton(entete, d.largeur_bouton_mode, d.hauteur_bouton)
 	F.boutonMode:SetPoint("RIGHT", avant, "LEFT", -8, 0)
 	F.boutonMode:SetScript("OnClick", function() F.definirMini(F.mode() ~= "mini") end)
-	if ns.ProfilsUI then ns.ProfilsUI.brancher(entete, F.boutonMode) end
+	-- Options : ouvre la fenêtre d'options à part (la fenêtre principale reste visible et change en direct)
+	F.boutonOptions = S.bouton(entete, d.largeur_bouton_options, d.hauteur_bouton)
+	F.boutonOptions:SetPoint("RIGHT", F.boutonMode, "LEFT", -8, 0)
+	F.boutonOptions:SetScript("OnClick", function() ns.Options.basculer() end)
+	F.boutonOptions:HookScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+		GameTooltip:ClearLines()
+		GameTooltip:AddLine(ns.T("fenetre.options_aide"), 1, 1, 1, true)
+		GameTooltip:Show()
+	end)
+	F.boutonOptions:HookScript("OnLeave", function() GameTooltip:Hide() end)
+	local gauche = F.boutonOptions
+	if ns.ProfilsUI then
+		ns.ProfilsUI.brancher(entete, F.boutonOptions)
+		gauche = ns.ProfilsUI.bouton or gauche
+	end
+	-- le sous-titre s'arrête avant les boutons (coupé s'il manque de place, en version mini)
+	F.sousTitre:SetPoint("RIGHT", gauche, "LEFT", -8, 0)
+	F.sousTitre:SetJustifyH("LEFT")
+	F.sousTitre:SetWordWrap(false)
 end
 
 local function construirePied(f)
@@ -238,8 +255,13 @@ local function construirePied(f)
 	F.toutDesactiver:SetScript("OnClick", function() ns.Liste.tout(false) F.rafraichir() end)
 	bulle(F.toutDesactiver, "bouton.tout_desactiver_aide")
 
+	F.partage = S.bouton(pied, d.partage.largeur_bouton_pied, d.hauteur_bouton)
+	F.partage:SetPoint("LEFT", F.toutDesactiver, "RIGHT", 8, 0)
+	F.partage:SetScript("OnClick", function() if ns.PartageFenetre then ns.PartageFenetre.basculer() end end)
+	bulle(F.partage, "bouton.partage_aide")
+
 	F.texteAttente = S.texte(pied, "normal")
-	F.texteAttente:SetPoint("LEFT", F.toutDesactiver, "RIGHT", 12, 0)
+	F.texteAttente:SetPoint("LEFT", F.partage, "RIGHT", 12, 0)
 	F.texteAttente:SetPoint("RIGHT", F.annuler, "LEFT", -8, 0)
 	F.texteAttente:SetJustifyH("LEFT")
 
@@ -342,9 +364,11 @@ function F.rafraichir()
 	end
 	F.sousTitre:SetText(ns.T("fenetre.sous_titre", total, actifs))
 	F.boutonMode:Texte(ns.T(mini and "fenetre.vers_complet" or "fenetre.vers_mini"))
+	F.boutonOptions:Texte(ns.T("fenetre.options"))
 	F.boutonLangue:Texte(ns.donnees.reglages.langue.bouton[ns.Langue.suivante()] or ns.Langue.suivante())
 	F.toutActiver:Texte(ns.T("bouton.tout_activer"))
 	F.toutDesactiver:Texte(ns.T("bouton.tout_desactiver"))
+	F.partage:Texte(ns.T("bouton.partage"))
 	local en_attente = ns.Liste.enAttente()
 	if en_attente > 0 then
 		F.texteAttente:SetText(ns.T("pied.attente", en_attente))

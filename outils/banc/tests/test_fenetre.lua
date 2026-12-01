@@ -102,7 +102,7 @@ T.test("catégories à gauche, liste à droite, sous-modules repliés puis dépl
 	T.vrai(categorie(ns, "tous"), "ligne « Tous »")
 	T.vrai(categorie(ns, "combat"), "catégorie Combat")
 	T.vrai(categorie(ns, "autres"), "catégorie Autres")
-	T.eq(categorie(ns, "tous").nombre:GetText(), "101")
+	T.eq(categorie(ns, "tous").nombre:GetText(), "102")
 	-- repliés : DBM-Core visible, ses modules non
 	local dbm = ligne(ns, "DBM-Core")
 	T.vrai(dbm, "DBM-Core dans la liste")
@@ -281,9 +281,9 @@ T.test("déplaçable et redimensionnable : place et taille gardées après /relo
 	T.eq(f:GetHeight(), 580)
 	-- déplacement
 	f.GetPoint = function() return "TOPLEFT", UIParent, "BOTTOMLEFT", 120, 700 end
-	ns.Fenetre.entete._scripts.OnDragStart()
+	ns.Fenetre.entete._scripts.OnMouseDown(ns.Fenetre.entete, "LeftButton")
 	T.vrai(f._deplace)
-	ns.Fenetre.entete._scripts.OnDragStop()
+	ns.Fenetre.entete._scripts.OnMouseUp(ns.Fenetre.entete, "LeftButton")
 	T.faux(f._deplace)
 	-- redimensionnement par la poignée
 	ns.Fenetre.poignee._scripts.OnMouseDown()

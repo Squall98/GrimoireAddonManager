@@ -65,6 +65,8 @@ local function parcourir(racine, chemin)
 	return noeud
 end
 
+function R.lireDefaut(chemin) return parcourir(R.defauts(), chemin) end
+
 function R.lire(chemin)
 	local base = R.compte and R.compte.reglages or R.defauts()
 	local v = parcourir(base, chemin)

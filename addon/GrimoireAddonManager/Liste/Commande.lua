@@ -109,7 +109,7 @@ function sous.desinstaller(reste) bascule(reste, "desinstaller", R.aDesinstaller
 
 function sous.sansfiche()
 	local liste = {}
-	for _, e in ipairs(M.entrees()) do if not e.fiche then liste[#liste + 1] = e end end
+	for _, e in ipairs(M.entrees()) do if not ns.FicheModele.aFiche(e) then liste[#liste + 1] = e end end
 	if #liste == 0 then return ns.dire(ns.T("sansfiche.vide")) end
 	ns.dire(ns.T("sansfiche.liste", #liste, titres(liste)))
 end

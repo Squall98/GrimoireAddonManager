@@ -482,14 +482,10 @@ function W.construire()
 		if f.SetMinResize then f:SetMinResize(d.taille_min.l, d.taille_min.h) end
 		if f.SetMaxResize then f:SetMaxResize(d.taille_max.l, d.taille_max.h) end
 	end
-	f:RegisterForDrag("LeftButton")
-	f:SetScript("OnDragStart", function(self) self:StartMoving() end)
-	f:SetScript("OnDragStop", function(self)
-		self:StopMovingOrSizing()
-		memoriserPosition()
-	end)
+	S.deplacable(f, f, function() memoriserPosition() end)
 	S.fond(f, "fenetre")
 	table.insert(UISpecialFrames, d.nom_cadre)
+	S.echapSeul(f)
 
 	local m, ecart = d.marge, d.ecart
 	W.titre = S.texte(f, "titre")

@@ -53,10 +53,21 @@ function I.lignes(e)
 		end
 	end
 	if FM.partie("doublons") then
-		local dbl = FM.doublonsActifs(e)
-		if #dbl > 0 then
+		local D = ns.Doublons
+		local paires = D.pairesDe(e.nom)
+		if #paires > 0 then
 			ajouter(ns.T("fiche.doublons"), "dore", false)
-			for _, d in ipairs(dbl) do
+			for _, bloc in ipairs(paires) do
+				ajouter(D.ligneCourte(bloc, e.nom), "dore_clair")
+				ajouter(D.texte(bloc, "pourquoi"), "texte_doux")
+				if D.alerte(bloc) then ajouter(ns.T("doublon.alerte"), "accent") end
+			end
+		end
+		-- doublons notés seulement dans la fiche (sans conseil)
+		for _, d in ipairs(FM.doublonsActifs(e)) do
+			local connu = false
+			for _, bloc in ipairs(paires) do if D.autre(bloc, e.nom) == d.nom then connu = true end end
+			if not connu then
 				local t = d.texte and ns.T("fiche.doublon_avec", d.titre, d.texte) or d.titre
 				ajouter(cfg().marque_liste .. " " .. t, "dore_clair")
 			end

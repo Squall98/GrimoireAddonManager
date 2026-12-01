@@ -3,7 +3,7 @@ local _, ns = ...
 local O = {}
 ns.Options = O
 
-O.instances = {} -- panneaux d'options construits (volet de la fenêtre, page du jeu) : tous suivent les changements
+O.instances = {} -- panneaux d'options construits (fenêtre d'options, page du jeu) : tous suivent les changements
 
 local function ui() return ns.donnees.reglages.interface.options end
 
@@ -54,12 +54,15 @@ O.actions = {
 	reinit_tailles = function()
 		ns.Fenetre.reinitialiserTaille()
 		if ns.AideFenetre and ns.AideFenetre.reinitialiserTaille then ns.AideFenetre.reinitialiserTaille() end
+		if O.reinitialiserFenetre then O.reinitialiserFenetre() end
 	end,
 	tout_vu = function() ns.Journal.ecrire("info", "journal.vus", ns.Recherche.toutVu()) end,
 	effacer_journal = function() ns.Journal.effacer() end,
 	tout_reinitialiser = function() O.toutReinitialiser() end,
 	ouvrir_antiseche = function() ns.AideFenetre.ouvrir() end,
 	revoir_visite = function() ns.Visite.demarrer() end,
+	ouvrir_partage = function() ns.PartageFenetre.ouvrir() end,
+	ouvrir_ia = function() ns.FichesIA.ouvrir() end,
 }
 
 function O.faireAction(id)

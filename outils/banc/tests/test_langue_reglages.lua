@@ -56,9 +56,9 @@ T.test("réglages : valeurs de départ, écriture typée, mise à jour sans perd
 	T.eq(ns.Reglages.lire("journal.taille_max"), 200)
 end)
 
-T.test("fiches : 102 fiches, texte dans la bonne langue, absente = « pas encore de fiche »", function(B)
+T.test("fiches : 104 fiches, texte dans la bonne langue, absente = « pas encore de fiche »", function(B)
 	local ns = B.demarrer({ locale = "frFR" })
-	T.eq(ns.Fiches.nombre(), 102)
+	T.eq(ns.Fiches.nombre(), 104)
 	local fr = ns.Fiches.resume("Auctionator")
 	T.vrai(fr:find("Hôtel des ventes"), fr)
 	local texte, existe = ns.Fiches.resume("AddonQuiNexistePas")
@@ -70,12 +70,12 @@ T.test("fiches : 102 fiches, texte dans la bonne langue, absente = « pas encore
 	T.eq(ns.Fiches.nomCategorie("auction-economy"), "Auction & Economy")
 end)
 
-T.test("chaque add-on installé a une fiche (sauf le nôtre) : c'est la liste du banc", function(B)
-	local ns = B.demarrer()
+T.test("chaque add-on installé a une fiche : c'est la liste du banc (sans le faux add-on du banc)", function(B)
+	local ns = B.demarrer({ sans_fiche = false })
 	local sans = {}
 	for i = 1, C_AddOns.GetNumAddOns() do
 		local nom = C_AddOns.GetAddOnInfo(i)
-		if nom ~= "GrimoireAddonManager" and not ns.Fiches.obtenir(nom) then sans[#sans + 1] = nom end
+		if not ns.Fiches.obtenir(nom) then sans[#sans + 1] = nom end
 	end
 	T.eq(#sans, 0, "sans fiche : " .. table.concat(sans, ", "))
 end)

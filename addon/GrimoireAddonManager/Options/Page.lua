@@ -69,8 +69,8 @@ end
 
 ns.Commandes.sous.options = function(reste)
 	if reste ~= "" and mot_est(reste, "arg.page") then
-		if not O.ouvrirPage() then O.ouvrirVolet() end
+		if not O.ouvrirPage() then O.ouvrir() end
 		return
 	end
-	O.ouvrirVolet()
+	O.ouvrir()
 end

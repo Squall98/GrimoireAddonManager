@@ -18,7 +18,7 @@ Everything below is generated from the add-on's data files. Options marked 🔧 
 | Starting size | Size the window has the first time you open it (you can still drag its bottom-right corner). **Choices:** large, medium, compact. | large | — |
 | Text size | Makes all the text of the window smaller or bigger. **Choices:** small, normal, large. | normal | — |
 | Font | Typeface used in the window: the game's own, a gothic one or Cinzel. **Choices:** game, gothic, cinzel. | game | 🔧 yes |
-| Window background (opacity) | How see-through the window background is. **Choices:** solid, 85%, 70%, see-through (50%). | solid | — |
+| Window background (opacity) | How see-through the window background is. (from 20% to 100%) | 100% | — |
 | Mini version (list only) | Shows only the list, for quick ticking. Same as the Mini version button in the header. | ⬜ off | — |
 | Category column folded | Folds the left column (categories). Same as the arrow in the banner. | ⬜ off | — |
 | Sheet column folded | Folds the right column (the sheet). Same as the arrow in the banner. | ⬜ off | — |
@@ -124,7 +124,7 @@ Everything below is generated from the add-on's data files. Options marked 🔧 
 | "New" badge | Badge for an add-on that just arrived in your AddOns folder. | ✅ on | 🔧 yes |
 | "Updated" badge | Badge for an add-on whose version changed since last time. | ✅ on | 🔧 yes |
 | "Error" badge | Badge for an add-on that caused at least one Lua error. | ✅ on | 🔧 yes |
-| "Duplicate" badge | Badge when another turned-on add-on does the same job. | ✅ on | 🔧 yes |
+| 'Duplicate' badge | Badge on every add-on that has an installed duplicate ('Active duplicate' when both are on). | ✅ on | 🔧 yes |
 | "Unused" badge | Badge for an add-on not made for WoW Forever (greyed out). | ✅ on | 🔧 yes |
 | "Trial" badge | Badge for an add-on turned on for this session only. | ✅ on | 🔧 yes |
 | "To remove" badge | Badge for an add-on in your “to remove” list (a reminder only). | ✅ on | 🔧 yes |
@@ -147,7 +147,7 @@ Everything below is generated from the add-on's data files. Options marked 🔧 
 | Sheet: personal note | Shows your personal note box in the sheet. | ✅ on | — |
 | Sheet: technical | Shows version, author, memory and state. | ✅ on | 🔧 yes |
 | Sheet: dependencies | Shows the add-ons this one needs, and whether they are there and on. | ✅ on | 🔧 yes |
-| Sheet: duplicates | Shows turned-on add-ons that do the same job. | ✅ on | 🔧 yes |
+| Sheet: duplicates | Shows duplicates, the recommended add-on and why. | ✅ on | 🔧 yes |
 | Sheet: badges | Shows the same badges as on the row. | ✅ on | 🔧 yes |
 | Note length | Longest personal note, in characters. (from 100 to 5000) | 1000 | 🔧 yes |
 | Sheet text length | Longest text you can write when editing a sheet, in characters. (from 100 to 5000) | 800 | 🔧 yes |
@@ -169,6 +169,16 @@ Everything below is generated from the add-on's data files. Options marked 🔧 
 | Profile suggested in a dungeon (name) | Name of the profile suggested in a dungeon. | `donjon` | 🔧 yes |
 | Profile suggested in a raid (name) | Name of the profile suggested in a raid. | `donjon` | 🔧 yes |
 | Profile suggested in a battleground (name) | Name of the profile suggested in a battleground or arena (empty = no suggestion). | (empty) | 🔧 yes |
+
+### Sharing and AI sheets
+
+| Option | What it does | Default | Advanced |
+|---|---|---|---|
+| Put the current sheets in the prompt | Puts the current sheets in the AI prompt, so the AI corrects them instead of starting from scratch. | ✅ on | — |
+| Lines shown in the preview (at most) | At most this many lines in the import preview (the rest is counted). (from 50 to 2000) | 400 | 🔧 yes |
+| Length of an excerpt in the preview (characters) | Length of the old -> new excerpts in the preview. (from 20 to 200) | 70 | 🔧 yes |
+| 🔘 Open Share profiles | Opens the Share profiles window: pick the profiles to give a friend, or paste the ones they send you. | (button) | — |
+| 🔘 Open Sheets by AI | Opens the Sheets by AI window: a prompt to paste in an AI, then its sheet block to paste back. | (button) | — |
 
 ### Quick actions
 

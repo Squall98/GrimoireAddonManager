@@ -147,7 +147,13 @@ function Cadre:GetChecked() return self._coche == true end
 function Cadre:Enable() self._actif = true end
 function Cadre:Disable() self._actif = false end
 function Cadre:IsEnabled() return self._actif ~= false end
-function Cadre:SetValue(v) self._valeur = v; local f = self._scripts.OnValueChanged; if f then f(self, v) end end
+function Cadre:SetValue(v)
+	-- comme le jeu : un curseur (Slider) garde sa valeur entre ses bornes
+	if self._type == "Slider" and self._min and self._max then v = math.max(self._min, math.min(self._max, v)) end
+	self._valeur = v
+	local f = self._scripts.OnValueChanged
+	if f then f(self, v) end
+end
 function Cadre:GetValue() return self._valeur or 0 end
 function Cadre:SetMinMaxValues(a, b) self._min, self._max = a, b end
 function Cadre:GetMinMaxValues() return self._min or 0, self._max or 0 end
@@ -190,6 +196,31 @@ end
 function Cadre:GetStringWidth() return #(self._texte or "") * 6 end
 function Cadre:GetEffectiveScale() return 1 end
 function Cadre:GetCenter() return (self._w or 0) / 2, (self._h or 0) / 2 end
+-- Bords d'un cadre à l'écran (origine en bas à gauche de UIParent), d'après sa première ancre et sa taille : de quoi
+-- placer une fenêtre à côté d'une autre. UIParent est en (0, 0) ; un cadre sans ancre n'a pas de position (nil).
+local decalages = {
+	TOPLEFT = { 0, 1 }, TOP = { 0.5, 1 }, TOPRIGHT = { 1, 1 }, LEFT = { 0, 0.5 }, CENTER = { 0.5, 0.5 },
+	RIGHT = { 1, 0.5 }, BOTTOMLEFT = { 0, 0 }, BOTTOM = { 0.5, 0 }, BOTTOMRIGHT = { 1, 0 },
+}
+local function coin_bas_gauche(self, prof)
+	if self._nom == "UIParent" then return 0, 0 end
+	local p = self._points and self._points[1]
+	if not p or (prof or 0) > 20 or type(p[2]) ~= "table" then return nil end
+	local rx, ry = coin_bas_gauche(p[2], (prof or 0) + 1)
+	if not rx then return nil end
+	local dr, d = decalages[p[3]] or decalages.CENTER, decalages[p[1]] or decalages.CENTER
+	local ax, ay = rx + dr[1] * p[2]:GetWidth() + p[4], ry + dr[2] * p[2]:GetHeight() + p[5]
+	return ax - d[1] * self:GetWidth(), ay - d[2] * self:GetHeight()
+end
+function Cadre:GetLeft() local x = coin_bas_gauche(self) return x end
+function Cadre:GetBottom() local _, y = coin_bas_gauche(self) return y end
+function Cadre:GetRight() local x = coin_bas_gauche(self) return x and x + self:GetWidth() end
+function Cadre:GetTop() local _, y = coin_bas_gauche(self) return y and y + self:GetHeight() end
+-- champ de saisie : focus et texte sélectionné (de quoi vérifier une adresse « prête à copier »)
+function Cadre:SetFocus() self._focus = true; local f = self._scripts.OnEditFocusGained; if f then f(self) end end
+function Cadre:ClearFocus() self._focus = false end
+function Cadre:HasFocus() return self._focus == true end
+function Cadre:HighlightText() self._surligne = true end
 function Cadre:StartMoving() self._deplace = true end
 function Cadre:StartSizing() self._redimensionne = true end
 function Cadre:StopMovingOrSizing() self._deplace, self._redimensionne = false, false end
@@ -451,6 +482,8 @@ local valeurs_defaut = {
 	locale = "frFR", royaume = "Royaume-Test", nom = "Testeur", guid = "Player-1-0000AAAA",
 	faction = "Horde", classe = "WARRIOR", classe_nom = "Guerrier",
 	addon = "GrimoireAddonManager", dossier = "addon/GrimoireAddonManager",
+	-- un faux add-on sans fiche, pour tester « Autres » et /maa sansfiche même quand tout le vrai jeu a sa fiche
+	sans_fiche = "BancSansFiche",
 }
 
 -- Lance une session de jeu complète : API, add-on testé, ADDON_LOADED, PLAYER_LOGIN, PLAYER_ENTERING_WORLD.
@@ -461,6 +494,9 @@ function B.demarrer(opts)
 	B.nettoyer()
 	B.opts = opts
 	local liste = lire_instantane()
+	if opts.sans_fiche then
+		liste[#liste + 1] = { nom = opts.sans_fiche, titre = opts.sans_fiche, notes = "", dependances = {}, facultatives = {}, a_la_demande = false, metadonnees = {} }
+	end
 	-- l'add-on testé est lu dans son vrai .toc (même s'il n'est pas encore installé dans le jeu)
 	local nouveau = true
 	for _, a in ipairs(liste) do if a.nom == opts.addon then nouveau = false end end

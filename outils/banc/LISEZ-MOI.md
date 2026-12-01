@@ -35,6 +35,8 @@ B4-01 : `tests/test_erreurs.lua` (capture, journal, fenêtre d'erreurs, mémoire
 
 B5-01 : `tests/test_aide.lua` (antisèche, visite guidée, mode mini / complet, anglais complet à l'écran) ; le banc imite `ChatFrame_OpenChat` (`B.chat_saisie` = dernier texte écrit dans la zone de saisie sans être envoyé) ; `B.demarrer` marque la visite guidée comme déjà vue, sauf si le test passe `visite = true`.
 
+Fenêtre d'options à part : `tests/test_options_fenetre.lua` (fenêtre indépendante et déplaçable, place à côté de la principale, bouton Options de l'en-tête, listes déroulantes, curseurs, infobulles FR/EN, adresse du wiki) ; le banc calcule `GetLeft`/`GetRight`/`GetTop`/`GetBottom` d'après la première ancre, garde la valeur d'un `Slider` entre ses bornes, et note `SetFocus`/`HighlightText` d'un champ (`_focus`, `_surligne`).
+
 ## Limites (à savoir)
 Le banc imite l'API **telle qu'elle est documentée** dans `docs/API-FOREVER.md` ; il ne rend ni graphismes, ni cadres réels, ni taint. Tout ce qui est visuel ou incertain (❓ du document) reste vérifié en jeu à la recette finale (B5-02). Les méthodes de cadre inconnues sont sans effet (elles ne plantent pas) : un test réussi n'est donc pas une preuve de rendu.
 Les modules **Blizzard_*** ne sont pas dans la liste du banc.

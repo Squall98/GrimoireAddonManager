@@ -3,7 +3,9 @@
  "exclus": {
   "liste.filtre": "choisi avec la liste déroulante « Filtre » de la barre",
   "aide.visite_vue": "état interne : dit si la visite a déjà eu lieu (le bouton « Revoir la visite guidée » la relance)",
-  "options.avances": "case « Montrer les réglages avancés » en haut du panneau d'options"
+  "options.avances": "case « Montrer les réglages avancés » en haut du panneau d'options",
+  "partage.ia_portee": "bouton « Prompt : … » de la fenêtre Fiches par IA",
+  "partage.sauvegarde_perso": "case « Avec ma sauvegarde perso » de la fenêtre Partage"
  },
  "groupes": [
   {
@@ -57,15 +59,12 @@
     },
     {
      "chemin": "fenetre.opacite",
-     "type": "choix",
-     "choix": [
-      100,
-      85,
-      70,
-      50
-     ],
-     "texte_choix": "opacite.%s",
-     "apres": "peindre"
+     "type": "nombre",
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "apres": "peindre",
+     "texte_valeur": "opt.valeur.pourcent"
     },
     {
      "chemin": "fenetre.compact",
@@ -871,6 +870,39 @@
      "action": "revoir_visite"
     }
    ]
+  },
+  {
+   "id": "partage",
+   "elements": [
+    {
+     "chemin": "partage.ia_fiches",
+     "type": "bool"
+    },
+    {
+     "chemin": "partage.apercu_max",
+     "type": "nombre",
+     "min": 50,
+     "max": 2000,
+     "pas": 50,
+     "avance": true
+    },
+    {
+     "chemin": "partage.extrait",
+     "type": "nombre",
+     "min": 20,
+     "max": 200,
+     "pas": 10,
+     "avance": true
+    },
+    {
+     "type": "action",
+     "action": "ouvrir_partage"
+    },
+    {
+     "type": "action",
+     "action": "ouvrir_ia"
+    }
+   ]
   }
  ],
  "onglets": [
@@ -902,6 +934,7 @@
    "id": "profils",
    "groupes": [
     "profils",
+    "partage",
     "actions",
     "commandes"
    ]

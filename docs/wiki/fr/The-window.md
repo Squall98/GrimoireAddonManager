@@ -21,7 +21,7 @@ Les **flèches « et »** du bandeau replient la colonne de gauche ou de droite 
 ![Bouton de langue](https://raw.githubusercontent.com/Squall98/GrimoireAddonManager/main/media/captures/gam-en-wiki-language.png)
 *La fenêtre en anglais, avec le bouton **FR** pour revenir au français.*
 
-- **Profils**, **Version mini**, **?** (antisèche) et **✕** pour fermer. **Options** est à droite de la barre, sous le titre.
+- **Profils**, **Options** (les réglages, dans une fenêtre à part posée à côté), **Version mini**, l'icône de parchemin (antisèche des commandes) et **✕** pour fermer.
 - Échap ferme aussi la fenêtre (tu peux le désactiver).
 
 ## 🗂️ Vue catégories ou vue liste
@@ -85,7 +85,7 @@ Il propose : ajouter aux favoris / retirer, marquer en essai, marquer « à dés
 Les deux boutons « tout » s'annulent.
 
 ## 📱 Version mini
-Clique **Version mini** (ou `/gam mini`) : il ne reste que la liste, idéale pour cocher vite. Le même bouton, devenu **Version complète**, remet tout. La version mini garde la recherche, **Filtre**, **Options**, **Annuler** et **Recharger** ; le titre devient **GAM**.
+Clique **Version mini** (ou `/gam mini`) : il ne reste que la liste, idéale pour cocher vite. Le même bouton, devenu **Version complète**, remet tout. La version mini garde les boutons du haut (dont **Options**), la recherche, **Filtre**, **Annuler** et **Recharger** ; le titre devient **GAM**.
 
 ![Version mini](https://raw.githubusercontent.com/Squall98/GrimoireAddonManager/main/media/captures/gam-fr-wiki-mini.png)
 *La version mini.*

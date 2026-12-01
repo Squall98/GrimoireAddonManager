@@ -5,6 +5,8 @@ ns.donnees.options = {
 		["aide.visite_vue"] = "état interne : dit si la visite a déjà eu lieu (le bouton « Revoir la visite guidée » la relance)",
 		["liste.filtre"] = "choisi avec la liste déroulante « Filtre » de la barre",
 		["options.avances"] = "case « Montrer les réglages avancés » en haut du panneau d'options",
+		["partage.ia_portee"] = "bouton « Prompt : … » de la fenêtre Fiches par IA",
+		["partage.sauvegarde_perso"] = "case « Avec ma sauvegarde perso » de la fenêtre Partage",
 	},
 	groupes = {
 		{
@@ -58,14 +60,11 @@ ns.donnees.options = {
 				{
 					apres = "peindre",
 					chemin = "fenetre.opacite",
-					choix = {
-						100,
-						85,
-						70,
-						50,
-					},
-					texte_choix = "opacite.%s",
-					type = "choix",
+					max = 100,
+					min = 20,
+					pas = 5,
+					texte_valeur = "opt.valeur.pourcent",
+					type = "nombre",
 				},
 				{
 					apres = "mini",
@@ -873,6 +872,39 @@ ns.donnees.options = {
 			},
 			id = "aide",
 		},
+		{
+			elements = {
+				{
+					chemin = "partage.ia_fiches",
+					type = "bool",
+				},
+				{
+					avance = true,
+					chemin = "partage.apercu_max",
+					max = 2000,
+					min = 50,
+					pas = 50,
+					type = "nombre",
+				},
+				{
+					avance = true,
+					chemin = "partage.extrait",
+					max = 200,
+					min = 20,
+					pas = 10,
+					type = "nombre",
+				},
+				{
+					action = "ouvrir_partage",
+					type = "action",
+				},
+				{
+					action = "ouvrir_ia",
+					type = "action",
+				},
+			},
+			id = "partage",
+		},
 	},
 	onglets = {
 		{
@@ -902,6 +934,7 @@ ns.donnees.options = {
 		{
 			groupes = {
 				"profils",
+				"partage",
 				"actions",
 				"commandes",
 			},

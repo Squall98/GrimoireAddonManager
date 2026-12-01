@@ -4,7 +4,7 @@
 
 `/gam`, `/maa` et `/mesaddons` marchent pareil (modifiables dans les options). Les mots anglais marchent aussi : `/gam help` = `/gam aide`.
 
-39 sous-commandes, générées depuis les données de l'add-on.
+42 sous-commandes, générées depuis les données de l'add-on.
 
 | Commande | Ce qu'elle fait |
 |---|---|
@@ -47,3 +47,6 @@
 | `/gam visite` | lance la visite guidée de la fenêtre (5 bulles) |
 | `/gam diag` | vérifie les points incertains du jeu (fonctions, images, réglages) et note le résultat |
 | `/gam trace` | enregistre la place de chaque morceau de la fenêtre à chaque clic (pour Claude) ; retaper pour arrêter |
+| `/gam partage` | ouvre Partager des profils : choisis les profils à donner à un ami (et ta sauvegarde perso), ou colle ceux qu'il t'envoie (partage exporter \| annuler) |
+| `/gam ia` | ouvre Fiches par IA : un prompt à coller dans une IA, puis son bloc de fiches à recoller ici (ia prompt \| annuler \| origine) |
+| `/gam comparer` | compare deux add-ons en doublon (comparer Nom ; comparer liste) |

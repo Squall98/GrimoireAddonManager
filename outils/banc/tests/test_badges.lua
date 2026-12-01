@@ -311,16 +311,17 @@ T.test("commandes : chercher, tri, favori, sansfiche", function(B)
 	T.sans_erreur()
 end)
 
-T.test("la puce « sans fiche » et le bouton Options de la barre", function(B)
+T.test("la puce « sans fiche », et le bouton Options est dans l'en-tête (plus dans la barre)", function(B)
 	local ns = ouvrir(B)
 	ns.Recherche.definirFiltre("sans_fiche")
 	ns.Fenetre.rafraichir()
 	for _, l in ipairs(ns.Vue.lignes) do
 		if l.entree and l:IsShown() then T.vrai(not l.entree.fiche or (l.niveau == 0), "seulement des add-ons sans fiche") end
 	end
-	T.eq(ns.Barre.options.etiquette:GetText(), "Options")
-	ns.Barre.options:Click()
-	T.vrai(ns.Options.voletOuvert(), "le bouton Options ouvre le volet")
+	T.eq(ns.Barre.options, nil, "plus de bouton Options dans la barre")
+	T.eq(ns.Fenetre.boutonOptions.etiquette:GetText(), "Options")
+	ns.Fenetre.boutonOptions:Click()
+	T.vrai(ns.Options.estOuverte(), "le bouton Options ouvre la fenêtre d'options")
 	T.sans_erreur()
 end)
 

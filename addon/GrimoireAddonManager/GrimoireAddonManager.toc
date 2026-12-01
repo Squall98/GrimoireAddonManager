@@ -4,7 +4,7 @@
 ## Notes: Add-on manager with profiles, categories and a short sheet for every add-on.
 ## Notes-frFR: Gestionnaire d'add-ons : profils, catégories et une fiche pour chaque add-on.
 ## Author: Nykaro and Claude
-## Version: 1.2.0
+## Version: 1.4.0
 ## SavedVariables: MesAddonsDB
 ## SavedVariablesPerCharacter: MesAddonsPersoDB
 ## X-Category: Utility
@@ -39,6 +39,7 @@ Fiche\Commande.lua
 Liste\Commande.lua
 Options\Appliquer.lua
 Options\Panneau.lua
+Options\Fenetre.lua
 Options\Page.lua
 Erreurs\Capture.lua
 Erreurs\Sante.lua
@@ -56,6 +57,15 @@ Aide\Modele.lua
 Aide\Fenetre.lua
 Aide\Visite.lua
 Aide\Commande.lua
+Partage\Format.lua
+Partage\Modele.lua
+Partage\Reglages.lua
+Partage\Fiches.lua
+Partage\Fenetre.lua
+Partage\Commande.lua
+Doublons\Modele.lua
+Doublons\Fenetre.lua
+Doublons\Commande.lua
 Fenetre\Acces.lua
 Diag\Commande.lua
 Core\Demarrage.lua

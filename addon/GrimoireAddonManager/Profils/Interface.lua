@@ -1,4 +1,4 @@
--- Fenêtre des profils : liste à gauche, détail et actions à droite, copier/coller en bas.
+-- Fenêtre des profils : liste à gauche, détail et actions à droite, « Partager » en bas (fenêtre Partage).
 local _, ns = ...
 local U = {}
 ns.ProfilsUI = U
@@ -215,27 +215,10 @@ function U.retirerAbsents()
 	actualiser()
 end
 
-function U.exporter(tout)
+-- Ouvre la fenêtre Partage avec le profil choisi seul coché (« Tout » et « Rien » ne se partagent pas : tout est coché).
+function U.partager()
 	local p = selectionne()
-	local texte = tout and P.exporterTout() or (p and not p.virtuel and P.exporter(p))
-	if not texte then return end
-	U.champTexte:SetText(texte)
-	U.champTexte:SetFocus()
-	U.champTexte:HighlightText()
-	U.dire(ns.T(tout and "profil.exporte_tout" or "profil.exporte", p and P.nom(p) or ""))
-	U.rafraichirMessage()
-end
-
-function U.importer()
-	local res, err = P.importer(U.champTexte:GetText())
-	if not res then
-		U.dire(ns.T(err))
-	else
-		if res.dernier then U.selection = res.dernier.id end
-		U.dire(ns.T("profil.importe", res.profils, res.notes, res.etiquettes + res.favoris + res.verrous))
-		U.champTexte:SetText("")
-	end
-	actualiser()
+	if p and not p.virtuel then ns.PartageFenetre.ouvrir({ profil = p.id }) else ns.PartageFenetre.ouvrir() end
 end
 
 function U.rechargerJeu()
@@ -264,10 +247,9 @@ function U.construire()
 	f:SetSize(u.largeur, u.hauteur)
 	f:SetPoint("CENTER", UIParent, "CENTER", u.decalage_x, u.decalage_y)
 	S.fond(f, "fenetre")
-	f:RegisterForDrag("LeftButton")
-	f:SetScript("OnDragStart", function() f:StartMoving() end)
-	f:SetScript("OnDragStop", function() f:StopMovingOrSizing() end)
+	S.deplacable(f, f)
 	table.insert(UISpecialFrames, u.nom_cadre)
+	S.echapSeul(f)
 
 	U.titre = etiquette(f, "titre", "dore_clair")
 	U.titre:SetPoint("TOPLEFT", f, "TOPLEFT", d.marge + 4, -(d.marge + 4))
@@ -389,30 +371,17 @@ function U.construire()
 
 	-- message, rechargement
 	U.messageTexte = etiquette(f, "normal", "dore_clair")
-	U.messageTexte:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", d.marge + 4, d.marge + u.hauteur_champ * 2 + d.ecart * 4 + 4)
+	U.messageTexte:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", d.marge + 4, d.marge + u.hauteur_champ + d.ecart * 2 + 4)
 	U.messageTexte:SetWidth(u.largeur - 2 * d.marge - u.largeur_bouton - 16)
 	U.boutonRecharger = S.bouton(f, u.largeur_bouton, d.hauteur_bouton)
-	U.boutonRecharger:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -d.marge, d.marge + u.hauteur_champ * 2 + d.ecart * 4)
+	U.boutonRecharger:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -d.marge, d.marge + u.hauteur_champ + d.ecart * 2)
 	U.boutonRecharger:SetScript("OnClick", function() U.rechargerJeu() end)
 	U.boutonRecharger.halo:Show()
 
-	-- copier / coller
-	U.champTexte = champ(f)
-	U.champTexte:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", d.marge, d.marge + u.hauteur_champ + d.ecart * 2)
-	U.champTexte:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -d.marge, d.marge + u.hauteur_champ + d.ecart * 2)
-	U.champTexte:SetMaxLetters(0)
-	U.champTexte:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-	local pied = {
-		{ "copier", function() U.exporter(false) end },
-		{ "sauvegarde", function() U.exporter(true) end },
-		{ "coller", function() U.importer() end },
-	}
-	local lp = (u.largeur - 2 * d.marge - (#pied - 1) * d.ecart) / #pied
-	for i, s in ipairs(pied) do
-		local b = bouton(f, s[1], s[2])
-		b:SetWidth(lp)
-		b:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", d.marge + (i - 1) * (lp + d.ecart), d.marge)
-	end
+	-- partager des profils avec d'autres joueurs : fenêtre Partage
+	local partager = bouton(f, "partager", function() U.partager() end)
+	partager:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", d.marge, d.marge)
+	partager:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -d.marge, d.marge)
 
 	f:SetScript("OnShow", function() U.rafraichir() end)
 	S.peindre(function() if f:IsShown() then U.rafraichir() end end)
@@ -472,7 +441,6 @@ function U.rafraichir()
 		local fixe = p.virtuel
 		for _, id in ipairs(u.boutons_profil) do U.boutons[id]:Activer(not fixe) end
 		U.boutons.supprimer:Activer(not fixe)
-		U.boutons.copier:Activer(not fixe)
 		U.boutons.nettoyer:Activer(not fixe and P.incomplet(p))
 		U.champNom:SetEnabled(not fixe)
 	end
@@ -485,9 +453,7 @@ function U.rafraichir()
 	U.boutons.nettoyer:Texte(ns.T("profil.bouton_nettoyer"))
 	U.boutons.supprimer:Texte(ns.T("profil.bouton_supprimer"))
 	U.boutons.nouveau:Texte(ns.T("profil.bouton_nouveau"))
-	U.boutons.copier:Texte(ns.T("profil.bouton_copier"))
-	U.boutons.sauvegarde:Texte(ns.T("profil.bouton_sauvegarde"))
-	U.boutons.coller:Texte(ns.T("profil.bouton_coller"))
+	U.boutons.partager:Texte(ns.T("profil.bouton_partager"))
 	if U.attente then
 		U.confirmation.texte:SetText(texteConfirmation(U.attente))
 		U.confirmation.oui:Texte(ns.T("profil.oui"))

@@ -4,7 +4,7 @@
   "fr",
   "en"
  ],
- "genere": "2026-11-15",
+ "genere": "2026-11-17",
  "fiches": {
   "Auctionator": {
    "categories": [
@@ -68,12 +68,12 @@
    "fr": {
     "resume": "Pêche avec une seule touche ou un double-clic, et son du bouchon plus fort.",
     "commandes": "/bf (ou /betterfishing)",
-    "remarques": "Doublon de FishyWashy : en garder un seul activé."
+    "remarques": "Doublon de FishyWashy : en garder un seul activé (Comparer dans la fiche)."
    },
    "en": {
     "resume": "Fish with a single key or a double-click, with a louder bobber sound.",
     "commandes": "/bf (or /betterfishing)",
-    "remarques": "Duplicate of FishyWashy: keep only one enabled."
+    "remarques": "Duplicate of FishyWashy: keep only one enabled (Compare in the sheet)."
    },
    "doublons": [
     "FishyWashy"
@@ -83,14 +83,14 @@
    "icone": "Interface\\AddOns\\BetterFishing\\fishingicon.blp",
    "dependances": [],
    "titre_toc": "Better Fishing",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "Curator": {
    "categories": [
     "collections"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/curator",
+   "confiance": "haute",
    "utilite": "gadget",
    "fr": {
     "resume": "Mini-jeu de cartes à collectionner sur les créatures d'Azeroth : ouvre des boosters, remplis ton album zone par zone, montre-le.",
@@ -103,12 +103,12 @@
     "remarques": "Purely for fun, nothing essential."
    },
    "doublons": [],
-   "note_lien": "Page CurseForge non confirmée par la recherche du 15/11/2026 : adresse laissée vide.",
+   "note_lien": "",
    "type": "principal",
    "icone": "Interface\\AddOns\\Curator\\Media\\Icon",
    "dependances": [],
    "titre_toc": "Curator",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "DBM-Azeroth": {
    "type": "module",
@@ -873,12 +873,12 @@
    "fr": {
     "resume": "Compteur de dégâts et de soins (DPS/HPS), avec le détail de chaque sort et de chaque combat.",
     "commandes": "/details",
-    "remarques": "Les dossiers Details_* sont ses extensions. Details_TinyThreat fait doublon avec le compteur de menace de Naowh Forever : Combat."
+    "remarques": "Les dossiers Details_* sont ses extensions. Details!: Tiny Threat fait doublon avec le compteur de menace de Naowh Forever: Combat."
    },
    "en": {
     "resume": "Damage and healing meter (DPS/HPS), with the breakdown of each spell and each fight.",
     "commandes": "/details",
-    "remarques": "The Details_* folders are its plugins. Details_TinyThreat duplicates the threat meter of Naowh Forever: Combat."
+    "remarques": "The Details_* folders are its plugins. Details!: Tiny Threat duplicates the threat meter of Naowh Forever: Combat."
    },
    "doublons": [
     "Details_TinyThreat"
@@ -1040,13 +1040,13 @@
    "confiance": "haute",
    "utilite": "confort",
    "fr": {
-    "resume": "Compteur de menace (doublon de Naowh : Combat).",
-    "commandes": "",
+    "resume": "Compteur de menace dans une fenêtre de Details! (doublon du compteur de Naowh Forever: Combat).",
+    "commandes": "/tinythreat",
     "remarques": ""
    },
    "en": {
-    "resume": "Threat meter (duplicate of Naowh: Combat).",
-    "commandes": "",
+    "resume": "Threat meter inside a Details! window (duplicate of the Naowh Forever: Combat meter).",
+    "commandes": "/tinythreat",
     "remarques": ""
    },
    "doublons": [],
@@ -1056,7 +1056,7 @@
     "Details"
    ],
    "titre_toc": "Details!: Tiny Threat (plugin)",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "Details_Vanguard": {
    "type": "module",
@@ -1121,12 +1121,12 @@
    "fr": {
     "resume": "Aide à la pêche : bouchon plus bruyant, boutons d'appâts, lancer facile, statistiques de pêche.",
     "commandes": "/fishy",
-    "remarques": "Doublon de BetterFishing : en garder un seul activé."
+    "remarques": "Doublon de Better Fishing : en garder un seul activé (Comparer dans la fiche)."
    },
    "en": {
     "resume": "Fishing helper: louder bobber, lure buttons, easy casting, fishing statistics.",
     "commandes": "/fishy",
-    "remarques": "Duplicate of BetterFishing: keep only one enabled."
+    "remarques": "Duplicate of Better Fishing: keep only one enabled (Compare in the sheet)."
    },
    "doublons": [
     "BetterFishing"
@@ -1136,7 +1136,7 @@
    "icone": "4777763",
    "dependances": [],
    "titre_toc": "FishyWashy",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "ForeverClassGuide": {
    "categories": [
@@ -1634,12 +1634,12 @@
    "fr": {
     "resume": "Le « tout-en-un » de Forever : une fenêtre commune pour ses 15 modules (BiS, donjons, quoi apprendre, métiers, HV, combat, confort…).",
     "commandes": "/nf (ou /nao, /naowh), /nfquests (quêtes et rares par zone)",
-    "remarques": "Remplace DungeonJournal et What's Training (désactivés). Chaque module s'allume dans /nf > Réglages > Modules."
+    "remarques": "Remplace DungeonJournal et What's Training? (désactivés). Chaque module s'allume dans /nf > Réglages > Modules."
    },
    "en": {
     "resume": "The Forever 'all-in-one': a shared window for its 15 modules (BiS, dungeons, what to learn, professions, AH, combat, comfort…).",
     "commandes": "/nf (or /nao, /naowh), /nfquests (quests and rares by zone)",
-    "remarques": "Replaces DungeonJournal and What's Training (disabled). Each module is switched on in /nf > Settings > Modules."
+    "remarques": "Replaces DungeonJournal and What's Training? (disabled). Each module is switched on in /nf > Settings > Modules."
    },
    "doublons": [],
    "note_lien": "Site officiel aussi : https://naowh.gg/forever/",
@@ -1760,12 +1760,12 @@
    "utilite": "indispensable",
    "fr": {
     "resume": "Livres de bibliothèque, Sac de couchage douillet, quêtes et rares par zone (/nfquests).",
-    "commandes": "",
+    "commandes": "/nfdiscovery, /nfquests (liste des quêtes)",
     "remarques": ""
    },
    "en": {
     "resume": "Library books, Cosy Sleeping Bag, quests and rares by zone (/nfquests).",
-    "commandes": "",
+    "commandes": "/nfdiscovery, /nfquests (quest list)",
     "remarques": ""
    },
    "doublons": [],
@@ -1775,7 +1775,7 @@
     "NaowhForever"
    ],
    "titre_toc": "Naowh Forever: Discovery",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "NaowhForever_DiscoveryData": {
    "type": "module",
@@ -1825,12 +1825,12 @@
    "utilite": "indispensable",
    "fr": {
     "resume": "Boss, butin et quêtes de chaque donjon (remplace DungeonJournal).",
-    "commandes": "",
+    "commandes": "/nfdj (ou /nfjournal)",
     "remarques": ""
    },
    "en": {
     "resume": "Bosses, loot and quests of each dungeon (replaces DungeonJournal).",
-    "commandes": "",
+    "commandes": "/nfdj (or /nfjournal)",
     "remarques": ""
    },
    "doublons": [],
@@ -1840,7 +1840,7 @@
     "NaowhForever"
    ],
    "titre_toc": "Naowh Forever: Dungeon Journal",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "NaowhForever_JourneysData": {
    "type": "module",
@@ -2048,13 +2048,13 @@
    "confiance": "haute",
    "utilite": "indispensable",
    "fr": {
-    "resume": "Quoi apprendre maintenant et jusqu'au 60, builds de talents (remplace What's Training).",
-    "commandes": "",
+    "resume": "Quoi apprendre maintenant et jusqu'au 60, maître le plus proche, builds de talents (remplace What's Training?).",
+    "commandes": "/nftraining",
     "remarques": ""
    },
    "en": {
-    "resume": "What to learn now and up to 60, talent builds (replaces What's Training).",
-    "commandes": "",
+    "resume": "What to learn now and up to 60, nearest trainer, talent builds (replaces What's Training?).",
+    "commandes": "/nftraining",
     "remarques": ""
    },
    "doublons": [],
@@ -2064,7 +2064,7 @@
     "NaowhForever"
    ],
    "titre_toc": "Naowh Forever: Training Planner",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "NaowhForever_Utilities": {
    "type": "module",
@@ -2153,7 +2153,7 @@
     "equipment"
    ],
    "curseforge": "https://www.curseforge.com/wow/addons/pawn",
-   "confiance": "moyenne",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Compare les objets et marque les améliorations (flèche verte) selon les stats de ta spé.",
@@ -2171,7 +2171,7 @@
    "icone": "Interface\\AddOns\\Pawn\\Textures\\PawnIcon.tga",
    "dependances": [],
    "titre_toc": "Pawn",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Plater": {
    "categories": [
@@ -2287,14 +2287,14 @@
    "confiance": "haute",
    "utilite": "indispensable",
    "fr": {
-    "resume": "RestedXP : guide de leveling pas à pas, avec flèche et étapes.",
+    "resume": "RestedXP Guides : guide de leveling pas à pas, avec flèche et étapes.",
     "commandes": "/rxp",
-    "remarques": "Fait doublon avec Zygor : n'activer qu'un seul guide de leveling à la fois."
+    "remarques": "Doublon de Zygor Guide Viewer (Forever) : un seul guide de leveling actif à la fois."
    },
    "en": {
-    "resume": "RestedXP: step-by-step leveling guide, with arrow and steps.",
+    "resume": "RestedXP Guides: step-by-step leveling guide, with arrow and steps.",
     "commandes": "/rxp",
-    "remarques": "Duplicate of Zygor: enable only one leveling guide at a time."
+    "remarques": "Duplicate of Zygor Guide Viewer (Forever): only one leveling guide enabled at a time."
    },
    "doublons": [
     "ZygorGuidesViewerForever"
@@ -2304,7 +2304,7 @@
    "icone": null,
    "dependances": [],
    "titre_toc": "RestedXP Guides",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "RareScanner": {
    "categories": [
@@ -2337,8 +2337,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Lit le jeu à voix haute (en français) : quêtes, discussions, lieux, livres, histoires des boss. Une file, un narrateur, un bouton.",
@@ -2350,13 +2350,15 @@
     "commandes": "/sp (or /spoken), /spp (places), /spr (books and letters)",
     "remarques": "The Spoken_* and Spoken*Audio_frFR folders are its modules and French voices. It is normal for voice packs to look 'disabled' or 'out of date'."
    },
-   "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "doublons": [
+    "SpokenBooks"
+   ],
+   "note_lien": "",
    "type": "principal",
    "icone": "Interface\\AddOns\\Spoken\\icon.tga",
    "dependances": [],
    "titre_toc": "Spoken",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenBooks": {
    "categories": [
@@ -2375,7 +2377,9 @@
     "commandes": "",
     "remarques": "This folder never loads: it can be moved to the trash (_a-supprimer)."
    },
-   "doublons": [],
+   "doublons": [
+    "Spoken"
+   ],
    "note_lien": "Ancien add-on intégré à Spoken : pas de page.",
    "type": "principal",
    "icone": null,
@@ -2390,8 +2394,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-readables",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des livres et lettres.",
@@ -2404,11 +2408,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenBooksAudio_frFR\\Textures\\AddonIcon.tga",
    "dependances": [],
    "titre_toc": "Spoken Books Audio: French",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenBossesAudio_frFR": {
    "type": "module",
@@ -2417,8 +2421,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-bosses",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des histoires des boss : à garder activé.",
@@ -2431,11 +2435,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenBossesAudio_frFR\\Textures\\AddonIcon.tga",
    "dependances": [],
    "titre_toc": "Spoken French Audio: Bosses",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenContributions": {
    "type": "module",
@@ -2444,8 +2448,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "gadget",
    "fr": {
     "resume": "Garde les répliques récoltées pour les envoyer à spoken.quest/contribute (facultatif).",
@@ -2458,11 +2462,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenContributions\\icon.tga",
    "dependances": [],
    "titre_toc": "Spoken Contributions",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenQuestsAudioAlliance_frFR": {
    "type": "module",
@@ -2471,8 +2475,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-alliance",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des quêtes Alliance (inutile pour un perso Horde, mais sans gêne).",
@@ -2485,11 +2489,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenQuestsAudioAlliance_frFR\\icon.tga",
    "dependances": [],
    "titre_toc": "French Spoken Quests: Alliance",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenQuestsAudioGossip_frFR": {
    "type": "module",
@@ -2498,8 +2502,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-gossip",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des discussions avec les PNJ.",
@@ -2512,11 +2516,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenQuestsAudioGossip_frFR\\icon.tga",
    "dependances": [],
    "titre_toc": "French Spoken Quests: Gossip",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenQuestsAudioHorde_frFR": {
    "type": "module",
@@ -2525,8 +2529,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-horde",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des quêtes Horde.",
@@ -2539,11 +2543,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenQuestsAudioHorde_frFR\\icon.tga",
    "dependances": [],
    "titre_toc": "French Spoken Quests: Horde",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenQuestsAudioShared_frFR": {
    "type": "module",
@@ -2552,8 +2556,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-shared",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises des quêtes communes aux deux factions.",
@@ -2566,11 +2570,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenQuestsAudioShared_frFR\\icon.tga",
    "dependances": [],
    "titre_toc": "French Spoken Quests: Shared",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "SpokenZonesAudio_frFR": {
    "type": "module",
@@ -2579,8 +2583,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken-french-audio-places",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Voix françaises de l'histoire des zones (bêta).",
@@ -2593,11 +2597,11 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\SpokenZonesAudio_frFR\\Textures\\AddonIcon.tga",
    "dependances": [],
    "titre_toc": "Spoken Zones Audio: French",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Spoken_Bosses": {
    "type": "module",
@@ -2606,8 +2610,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Histoires des boss des donjons et raids (Compendium d'Azeroth).",
@@ -2620,13 +2624,13 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\Spoken\\icon.tga",
    "dependances": [
     "Spoken"
    ],
    "titre_toc": "Spoken Bosses",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Spoken_Places": {
    "type": "module",
@@ -2635,8 +2639,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Lit l'histoire des zones sur la carte (/spp).",
@@ -2649,13 +2653,13 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\Spoken_Places\\Textures\\AddonIcon.tga",
    "dependances": [
     "Spoken"
    ],
    "titre_toc": "Spoken Places",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Spoken_Quests": {
    "type": "module",
@@ -2664,8 +2668,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Lit les quêtes et les discussions.",
@@ -2678,13 +2682,13 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\Spoken_Quests\\icon.tga",
    "dependances": [
     "Spoken"
    ],
    "titre_toc": "Spoken Quests",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Spoken_Readables": {
    "type": "module",
@@ -2693,8 +2697,8 @@
     "quests-leveling",
     "audio-video"
    ],
-   "curseforge": null,
-   "confiance": "moyenne",
+   "curseforge": "https://www.curseforge.com/wow/addons/spoken",
+   "confiance": "haute",
    "utilite": "confort",
    "fr": {
     "resume": "Lit les livres, lettres, notes et plaques (/spr).",
@@ -2707,13 +2711,13 @@
     "remarques": ""
    },
    "doublons": [],
-   "note_lien": "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+   "note_lien": "",
    "icone": "Interface\\AddOns\\Spoken_Readables\\Textures\\AddonIcon.tga",
    "dependances": [
     "Spoken"
    ],
    "titre_toc": "Spoken Readables",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "Syndicator": {
    "categories": [
@@ -2799,12 +2803,12 @@
    "confiance": "haute",
    "utilite": "gadget",
    "fr": {
-    "resume": "What's Training : liste des sorts disponibles chez ton maître de classe.",
+    "resume": "What's Training? : liste des sorts disponibles chez ton maître de classe.",
     "commandes": "/wt",
     "remarques": "DÉSACTIVÉ exprès : doublon de Naowh Forever : Training Planner."
    },
    "en": {
-    "resume": "What's Training: list of spells available from your class trainer.",
+    "resume": "What's Training?: list of spells available from your class trainer.",
     "commandes": "/wt",
     "remarques": "DISABLED on purpose: duplicate of Naowh Forever: Training Planner."
    },
@@ -2816,32 +2820,32 @@
    "icone": null,
    "dependances": [],
    "titre_toc": "What's Training?",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
   },
   "ZephrasCollector": {
    "categories": [
     "data-export"
    ],
-   "curseforge": null,
-   "confiance": "aucune",
+   "curseforge": "https://www.curseforge.com/wow/addons/zephras-collector",
+   "confiance": "haute",
    "utilite": "gadget",
    "fr": {
-    "resume": "Envoie ce que tu découvres (PNJ, quêtes, butin) au site zephras.com ; Ctrl+C sur un objet donne son lien.",
+    "resume": "Note les PNJ, quêtes, butins et lieux que tu découvres pour la base gratuite zephras.com ; Ctrl+C sur un objet, un sort ou un PNJ copie son lien.",
     "commandes": "/zephras",
-    "remarques": "Facultatif : utile seulement si tu te sers du site Zephras."
+    "remarques": "Rien ne part du jeu tant que tu n'envoies pas toi-même ta sauvegarde (zephras.com/upload ou son appli facultative). Immobile hors combat, il interroge le serveur sur des quêtes : à couper dans /zephras (« Ask for quests Zephras lacks while I stand still »)."
    },
    "en": {
-    "resume": "Sends what you discover (NPCs, quests, loot) to zephras.com; Ctrl+C on an item gives its link.",
+    "resume": "Records the NPCs, quests, loot and places you discover for the free zephras.com database; Ctrl+C on an item, spell or NPC copies its link.",
     "commandes": "/zephras",
-    "remarques": "Optional: only useful if you use the Zephras site."
+    "remarques": "Nothing leaves the game until you upload your save yourself (zephras.com/upload or its optional app). While you stand still out of combat it queries the server about quests: turn it off in /zephras (\"Ask for quests Zephras lacks while I stand still\")."
    },
    "doublons": [],
-   "note_lien": "Add-on d'un site tiers : pas de page CurseForge connue.",
+   "note_lien": "",
    "type": "principal",
    "icone": null,
    "dependances": [],
    "titre_toc": "Zephras Collector",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-17"
   },
   "ZygorGuidesViewerForever": {
    "categories": [
@@ -2852,14 +2856,14 @@
    "confiance": "aucune",
    "utilite": "confort",
    "fr": {
-    "resume": "Zygor : guide de leveling (version gratuite Forever), avec flèche et étapes.",
+    "resume": "Zygor Guide Viewer (Forever) : guide de leveling avec flèche et étapes. Les guides Forever demandent l'abonnement Zygor Elite.",
     "commandes": "Bouton de la minicarte",
-    "remarques": "Fait doublon avec RestedXP : n'activer qu'un seul guide de leveling à la fois."
+    "remarques": "Le Zygor Client est facultatif : il sert seulement à installer et mettre à jour les guides. Doublon de RestedXP Guides : un seul guide de leveling actif à la fois."
    },
    "en": {
-    "resume": "Zygor: leveling guide (free Forever version), with arrow and steps.",
+    "resume": "Zygor Guide Viewer (Forever): leveling guide with arrow and steps. The Forever guides need the Zygor Elite subscription.",
     "commandes": "Minimap button",
-    "remarques": "Duplicate of RestedXP: enable only one leveling guide at a time."
+    "remarques": "The Zygor Client is optional: it is only used to install and update the guides. Duplicate of RestedXP Guides: only one leveling guide enabled at a time."
    },
    "doublons": [
     "RXPGuides"
@@ -2869,7 +2873,62 @@
    "icone": "Interface\\Addons\\ZygorGuidesViewerForever\\Skins\\addon-icon",
    "dependances": [],
    "titre_toc": "Zygor Guide Viewer (Forever)",
-   "verifie": "2026-11-15"
+   "verifie": "2026-11-19"
+  },
+  "GearQuestForever_ItemStats": {
+   "type": "module",
+   "parent": "GearQuestForever",
+   "categories": [
+    "quests-leveling",
+    "equipment"
+   ],
+   "curseforge": "https://www.curseforge.com/projects/1698950",
+   "confiance": "haute",
+   "utilite": "gadget",
+   "fr": {
+    "resume": "Statistiques des objets pour les spés personnalisées : GearQuest ne le charge que quand il en a besoin.",
+    "commandes": "",
+    "remarques": "Chargé à la demande : normal qu'il paraisse inactif."
+   },
+   "en": {
+    "resume": "Item stats for custom specs: GearQuest only loads it when needed.",
+    "commandes": "",
+    "remarques": "Load on demand: normal for it to look inactive."
+   },
+   "doublons": [],
+   "note_lien": "",
+   "icone": "Interface\\AddOns\\GearQuestForever\\Art\\GearQuest-Icon",
+   "dependances": [
+    "GearQuestForever"
+   ],
+   "titre_toc": "GearQuest Forever: Item Stats",
+   "verifie": "2026-11-17"
+  },
+  "GrimoireAddonManager": {
+   "type": "principal",
+   "parent": null,
+   "categories": [
+    "user-interface"
+   ],
+   "curseforge": "https://www.curseforge.com/wow/addons/grimoire-addon-manager",
+   "confiance": "haute",
+   "utilite": "confort",
+   "fr": {
+    "resume": "Gestionnaire d'add-ons : profils, catégories, recherche et une fiche pour chaque add-on (celle-ci !).",
+    "commandes": "/gam (ou /maa, /mesaddons)",
+    "remarques": "Garde-le toujours activé : c'est lui qui affiche ces fiches."
+   },
+   "en": {
+    "resume": "Add-on manager: profiles, categories, search and a sheet for every add-on (this one!).",
+    "commandes": "/gam (or /maa, /mesaddons)",
+    "remarques": "Keep it enabled: it is what shows these sheets."
+   },
+   "doublons": [],
+   "note_lien": "",
+   "icone": null,
+   "dependances": [],
+   "titre_toc": "Grimoire Addon Manager",
+   "verifie": "2026-11-17"
   }
  }
 }

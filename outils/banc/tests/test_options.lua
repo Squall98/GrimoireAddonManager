@@ -1,22 +1,40 @@
--- Panneau d'options (volet de la fenêtre et page du jeu) : tous les réglages, leur effet, leur survie au /reload (B2-03).
+-- Panneau d'options (fenêtre d'options à part et page du jeu) : tous les réglages, leur effet, leur survie au /reload (B2-03).
 local T = dofile((os.getenv("MAA_RACINE") or ".") .. "/outils/banc/test.lua")
 
 local function ouvrir(B, opts)
 	local ns = B.demarrer(opts)
 	ns.Fenetre.ouvrir()
-	ns.Options.ouvrirVolet()
+	ns.Options.ouvrir()
 	T.sans_erreur()
 	return ns
 end
 
+-- Choix suivant (ou précédent) d'une liste déroulante d'option : ouvre la liste et clique la ligne voulue.
+local function choisir(ns, l, sens)
+	local D = ns.Deroulant
+	l.bouton:Click()
+	T.vrai(D.ouvert() and D.bouton == l.bouton, "liste déroulante ouverte")
+	local entrees = D.entrees(l.bouton)
+	local i = 1
+	for k, e in ipairs(entrees) do if e.coche then i = k end end
+	i = (i - 1 + (sens or 1)) % #entrees + 1
+	D.lignes[i]:Click()
+	T.faux(D.ouvert(), "liste refermée après le choix")
+end
+
+-- Pousse un curseur d'un pas (ou plusieurs) comme si on le glissait.
+local function glisser(l, pas)
+	l.curseur:SetValue(l.curseur:GetValue() + pas * l.el.pas)
+end
+
 local function ligne(ns, chemin)
-	for _, l in ipairs(ns.Options.instVolet.lignes) do
+	for _, l in ipairs(ns.Options.inst.lignes) do
 		if l.el.chemin == chemin then return l end
 	end
 end
 
 local function ligne_action(ns, action)
-	for _, l in ipairs(ns.Options.instVolet.lignes) do
+	for _, l in ipairs(ns.Options.inst.lignes) do
 		if l.el.action == action then return l end
 	end
 end
@@ -86,21 +104,22 @@ T.test("chaque option a son texte en français et en anglais", function(B)
 	end
 end)
 
-T.test("le volet s'ouvre dans la fenêtre : un contrôle par option, rien ne casse", function(B)
+T.test("la fenêtre d'options s'ouvre à part : un contrôle par option, rien ne casse", function(B)
 	local ns = ouvrir(B)
-	T.vrai(ns.Options.voletOuvert())
+	T.vrai(ns.Options.estOuverte())
+	T.vrai(ns.Fenetre.estOuverte(), "la fenêtre principale reste ouverte")
 	local attendu = 0
 	for _, g in ipairs(ns.donnees.options.groupes) do attendu = attendu + #g.elements end
-	T.eq(#ns.Options.instVolet.lignes, attendu, "une ligne par élément du schéma")
-	T.eq(ns.Options.volet.titre:GetText(), "Options de Grimoire Addon Manager")
-	T.eq(ns.Options.volet.retour.etiquette:GetText(), "Retour")
+	T.eq(#ns.Options.inst.lignes, attendu, "une ligne par élément du schéma")
+	T.eq(ns.Options.fenetre.titre:GetText(), "Options de Grimoire Addon Manager")
 	T.eq(ligne(ns, "fenetre.theme").bouton.etiquette:GetText(), "auto")
 	T.eq(ligne(ns, "fenetre.compact").texte:GetText(), "Version mini (liste seule)")
 	T.vrai(ligne(ns, "fenetre.modules_replies").case:GetChecked(), "case cochée = réglage actif")
-	ns.Options.volet.retour:Click()
-	T.faux(ns.Options.voletOuvert(), "Retour ferme le volet")
+	ns.Options.fenetre.croix:Click()
+	T.faux(ns.Options.estOuverte(), "la croix ferme la fenêtre d'options")
+	T.vrai(ns.Fenetre.estOuverte(), "sans fermer la fenêtre principale")
 	B.slash("/maa options")
-	T.vrai(ns.Options.voletOuvert(), "/maa options")
+	T.vrai(ns.Options.estOuverte(), "/maa options")
 	T.sans_erreur()
 end)
 
@@ -117,7 +136,10 @@ T.test("chaque option se change par son contrôle, change vraiment le réglage, 
 				if el.type == "bool" then
 					l.case:Click()
 				elseif el.type == "choix" then
-					l.bouton:Click()
+					choisir(ns, l)
+				elseif el.type == "nombre" and l.curseur then
+					-- curseur : un pas vers le haut, sauf au maximum
+					glisser(l, avant >= el.max and -1 or 1)
 				elseif el.type == "nombre" then
 					-- vers le haut, sauf au maximum
 					if avant >= el.max then l.moins:Click() else l.plus:Click() end
@@ -153,17 +175,17 @@ end)
 
 T.test("les réglages de la fenêtre ont un effet visible tout de suite", function(B)
 	local ns = ouvrir(B, { faction = "Horde" })
-	ligne(ns, "fenetre.theme").bouton:Click() -- auto -> horde
+	choisir(ns, ligne(ns, "fenetre.theme")) -- auto -> horde
 	T.eq(ns.Reglages.lire("fenetre.theme"), "horde")
-	ligne(ns, "fenetre.theme").bouton:Click() -- alliance
+	choisir(ns, ligne(ns, "fenetre.theme")) -- alliance
 	T.eq(ns.Style.theme(), "alliance", "le thème change l'affichage")
 	-- taille de départ
 	local avant = ns.Fenetre.cadre:GetWidth()
-	ligne(ns, "fenetre.taille").bouton:Click() -- moyenne
+	choisir(ns, ligne(ns, "fenetre.taille")) -- moyenne
 	T.vrai(ns.Fenetre.cadre:GetWidth() < avant, "taille moyenne plus petite")
 	T.eq(ns.Fenetre.cadre:GetWidth(), ns.donnees.reglages.interface.tailles.moyenne.l)
 	-- police
-	ligne(ns, "fenetre.police").bouton:Click()
+	choisir(ns, ligne(ns, "fenetre.police"))
 	T.vrai(ns.Fenetre.titre._police[1]:find("MORPHEUS"), "police gothique")
 	-- version mini
 	ligne(ns, "fenetre.compact").case:Click()
@@ -175,7 +197,7 @@ T.test("les réglages de la fenêtre ont un effet visible tout de suite", functi
 	T.faux(#UISpecialFrames > 0 and (function() for _, n in ipairs(UISpecialFrames) do if n == ns.donnees.reglages.interface.nom_cadre then return true end end end)(), "Échap ne ferme plus")
 	-- modules repliés : DBM déplié, sans clic
 	ligne(ns, "fenetre.modules_replies").case:Click()
-	ns.Options.fermerVolet()
+	ns.Options.fermer()
 	ns.Fenetre.memoire().categorie = "tous"
 	ns.Vue.deplie = {}
 	ns.Fenetre.rafraichir()
@@ -183,20 +205,21 @@ T.test("les réglages de la fenêtre ont un effet visible tout de suite", functi
 	-- bouton de la minicarte
 	ligne(ns, "acces.bouton_minicarte").case:Click()
 	T.faux(ns.Acces.bouton:IsShown(), "bouton de la minicarte caché")
-	ligne(ns, "acces.angle_minicarte").plus:Click()
-	T.eq(ns.Reglages.lire("acces.angle_minicarte"), 215)
+	-- curseur : 200 (départ) + un pas de 15, ramené sur les crans du curseur (0, 15, 30… 210)
+	glisser(ligne(ns, "acces.angle_minicarte"), 1)
+	T.eq(ns.Reglages.lire("acces.angle_minicarte"), 210)
 	T.sans_erreur()
 end)
 
 T.test("les réglages de la liste ont un effet visible tout de suite", function(B)
 	local ns = ouvrir(B)
-	ns.Options.fermerVolet()
+	ns.Options.fermer()
 	local function a_puce(id)
 		for _, e in ipairs(ns.Barre.entreesFiltre()) do if e.id == id then return true end end
 		return false
 	end
 	T.vrai(a_puce("favoris"))
-	ns.Options.ouvrirVolet()
+	ns.Options.ouvrir()
 	ligne(ns, "liste.filtres_visibles.favoris").case:Click()
 	T.faux(a_puce("favoris"), "puce Favoris retirée")
 	ligne(ns, "liste.filtres_visibles.erreurs").case:Click()
@@ -213,7 +236,7 @@ T.test("les réglages de la liste ont un effet visible tout de suite", function(
 	ligne(ns, "liste.colonnes.memoire").case:Click()
 	T.vrai(visible(ns, "TomTom").marque:GetText():find("2.0 Mo", 1, true) or visible(ns, "TomTom").marque:GetText():find("Mo", 1, true), "mémoire affichée : " .. visible(ns, "TomTom").marque:GetText())
 	-- tri
-	ligne(ns, "liste.tri").bouton:Click()
+	choisir(ns, ligne(ns, "liste.tri"))
 	T.eq(ns.Reglages.lire("liste.tri"), "categorie")
 	ligne(ns, "liste.tri_inverse").case:Click()
 	T.vrai(ns.Reglages.lire("liste.tri_inverse"))
@@ -231,23 +254,22 @@ end)
 
 T.test("la langue et le message de chargement se règlent dans les options", function(B)
 	local ns = ouvrir(B)
-	ligne(ns, "langue.choix").bouton:Click() -- auto -> frFR
-	ligne(ns, "langue.choix").bouton:Click() -- -> enUS
+	choisir(ns, ligne(ns, "langue.choix")) -- auto -> frFR
+	choisir(ns, ligne(ns, "langue.choix")) -- -> enUS
 	T.eq(ns.Reglages.lire("langue.choix"), "enUS")
 	T.eq(ligne(ns, "fenetre.theme").texte:GetText(), "Theme", "options en anglais")
-	T.eq(ns.Options.volet.titre:GetText(), "Grimoire Addon Manager options")
-	T.eq(ns.Barre.options.etiquette:GetText(), "Options")
+	T.eq(ns.Options.fenetre.titre:GetText(), "Grimoire Addon Manager options")
+	T.eq(ns.Fenetre.boutonOptions.etiquette:GetText(), "Options")
 	T.eq(ns.Barre.tri.etiquette:GetText(), "Sort: Name", "barre en anglais")
-	-- clic droit = valeur précédente
-	local b = ligne(ns, "langue.choix").bouton
-	b._scripts.OnClick(b, "RightButton")
-	T.eq(ns.Reglages.lire("langue.choix"), "frFR", "clic droit : choix précédent")
+	-- choix précédent dans la liste
+	choisir(ns, ligne(ns, "langue.choix"), -1)
+	T.eq(ns.Reglages.lire("langue.choix"), "frFR", "choix précédent")
 	-- message de chargement
 	ligne(ns, "affichage.message_chargement").case:Click()
 	ns = B.recharger()
 	T.faux(B.chat_contient("chargé. Tape"), "plus de message au chargement")
 	-- couleur du préfixe
-	ns.Options.ouvrirVolet()
+	ns.Options.ouvrir()
 	local l = ligne(ns, "affichage.couleur_prefixe")
 	l.champ:SetText("zzz")
 	l.champ._scripts.OnEnterPressed(l.champ)
@@ -282,12 +304,12 @@ T.test("commandes d'ouverture : une commande déjà prise est signalée, avec un
 	-- la commande seule ouvre la fenêtre, ou les options
 	l.champ:SetText("maa")
 	l.champ._scripts.OnEnterPressed(l.champ)
-	ligne(ns, "commandes.sans_argument").bouton:Click() -- ouvrir -> aide
+	choisir(ns, ligne(ns, "commandes.sans_argument")) -- ouvrir -> aide
 	T.eq(ns.Reglages.lire("commandes.sans_argument"), "aide")
-	ligne(ns, "commandes.sans_argument").bouton:Click() -- -> options
-	ns.Options.fermerVolet()
+	choisir(ns, ligne(ns, "commandes.sans_argument")) -- -> options
+	ns.Options.fermer()
 	B.slash("/maa")
-	T.vrai(ns.Options.voletOuvert(), "/maa tout seul ouvre les options")
+	T.vrai(ns.Options.estOuverte(), "/maa tout seul ouvre les options")
 	T.sans_erreur()
 end)
 
@@ -307,12 +329,12 @@ T.test("la page du menu Échap › Options › AddOns existe et reprend les mêm
 	T.eq(page.titre:GetText(), "Options de Grimoire Addon Manager")
 	-- un changement dans la page se voit dans la fenêtre, et l'inverse
 	ns.Fenetre.ouvrir()
-	ns.Options.ouvrirVolet()
+	ns.Options.ouvrir()
 	local dans_page
 	for _, l in ipairs(page.inst.lignes) do if l.el.chemin == "liste.tri" then dans_page = l end end
-	dans_page.bouton:Click()
+	choisir(ns, dans_page)
 	T.eq(ns.Reglages.lire("liste.tri"), "categorie")
-	T.eq(ligne(ns, "liste.tri").bouton.etiquette:GetText(), "Catégorie", "le volet suit la page")
+	T.eq(ligne(ns, "liste.tri").bouton.etiquette:GetText(), "Catégorie", "la fenêtre d'options suit la page")
 	T.eq(ns.Barre.tri.etiquette:GetText(), "Tri : Catégorie", "la barre aussi")
 	-- ouverture
 	B.slash("/maa options jeu")
@@ -325,9 +347,9 @@ end)
 
 T.test("remettre toutes les valeurs de départ demande confirmation, et garde les favoris et notes", function(B)
 	local ns = ouvrir(B)
-	ligne(ns, "fenetre.theme").bouton:Click()
-	ligne(ns, "liste.tri").bouton:Click()
-	ligne(ns, "journal.taille_max").plus:Click()
+	choisir(ns, ligne(ns, "fenetre.theme"))
+	choisir(ns, ligne(ns, "liste.tri"))
+	glisser(ligne(ns, "journal.taille_max"), 1)
 	ns.Recherche.basculerFavori("TomTom")
 	ns.FicheModele.definirNote("TomTom", "ma note")
 	local b = ligne_action(ns, "tout_reinitialiser")
@@ -340,7 +362,7 @@ T.test("remettre toutes les valeurs de départ demande confirmation, et garde le
 	T.eq(ns.Reglages.lire("journal.taille_max"), 200)
 	T.vrai(ns.Recherche.favori("TomTom"), "favoris gardés")
 	T.eq(ns.FicheModele.note("TomTom"), "ma note", "notes gardées")
-	T.eq(ligne(ns, "liste.tri").bouton.etiquette:GetText(), "Nom", "le volet est à jour")
+	T.eq(ligne(ns, "liste.tri").bouton.etiquette:GetText(), "Nom", "la fenêtre d'options est à jour")
 	-- vider le journal : même précaution
 	local j = ligne_action(ns, "effacer_journal")
 	j.bouton:Click()
@@ -371,7 +393,7 @@ end)
 
 T.test("options humaines : onglets en colonne, essentiel d'abord, réglages avancés sur demande, cartes par groupe", function(B)
 	local ns = ouvrir(B)
-	local inst = ns.Options.instVolet
+	local inst = ns.Options.inst
 	T.faux(ns.Reglages.lire("options.avances"), "avancés cachés au départ")
 	inst.montrer("liste")
 	local l = ligne(ns, "liste.recherche.distance")
@@ -390,7 +412,7 @@ end)
 
 T.test("colonnes repliables (boutons du bandeau et options), bouton Vue, taille du texte", function(B)
 	local ns = ouvrir(B)
-	ns.Options.fermerVolet()
+	ns.Options.fermer()
 	local F, V = ns.Fenetre, ns.Vue
 	T.vrai(F.panneauCats:IsShown() and F.panneauFiche:IsShown())
 	V.replierCats:Click()

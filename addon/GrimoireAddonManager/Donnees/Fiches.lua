@@ -65,12 +65,12 @@ ns.donnees.fiches = {
 		},
 		en = {
 			commandes = "/bf (or /betterfishing)",
-			remarques = "Duplicate of FishyWashy: keep only one enabled.",
+			remarques = "Duplicate of FishyWashy: keep only one enabled (Compare in the sheet).",
 			resume = "Fish with a single key or a double-click, with a louder bobber sound.",
 		},
 		fr = {
 			commandes = "/bf (ou /betterfishing)",
-			remarques = "Doublon de FishyWashy : en garder un seul activé.",
+			remarques = "Doublon de FishyWashy : en garder un seul activé (Comparer dans la fiche).",
 			resume = "Pêche avec une seule touche ou un double-clic, et son du bouchon plus fort.",
 		},
 		icone = "Interface\\AddOns\\BetterFishing\\fishingicon.blp",
@@ -78,14 +78,14 @@ ns.donnees.fiches = {
 		titre_toc = "Better Fishing",
 		type = "principal",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	Curator = {
 		categories = {
 			"collections",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/curator",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -99,11 +99,11 @@ ns.donnees.fiches = {
 			resume = "Mini-jeu de cartes à collectionner sur les créatures d'Azeroth : ouvre des boosters, remplis ton album zone par zone, montre-le.",
 		},
 		icone = "Interface\\AddOns\\Curator\\Media\\Icon",
-		note_lien = "Page CurseForge non confirmée par la recherche du 15/11/2026 : adresse laissée vide.",
+		note_lien = "",
 		titre_toc = "Curator",
 		type = "principal",
 		utilite = "gadget",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	["DBM-Azeroth"] = {
 		categories = {
@@ -870,12 +870,12 @@ ns.donnees.fiches = {
 		},
 		en = {
 			commandes = "/details",
-			remarques = "The Details_* folders are its plugins. Details_TinyThreat duplicates the threat meter of Naowh Forever: Combat.",
+			remarques = "The Details_* folders are its plugins. Details!: Tiny Threat duplicates the threat meter of Naowh Forever: Combat.",
 			resume = "Damage and healing meter (DPS/HPS), with the breakdown of each spell and each fight.",
 		},
 		fr = {
 			commandes = "/details",
-			remarques = "Les dossiers Details_* sont ses extensions. Details_TinyThreat fait doublon avec le compteur de menace de Naowh Forever : Combat.",
+			remarques = "Les dossiers Details_* sont ses extensions. Details!: Tiny Threat fait doublon avec le compteur de menace de Naowh Forever: Combat.",
 			resume = "Compteur de dégâts et de soins (DPS/HPS), avec le détail de chaque sort et de chaque combat.",
 		},
 		icone = "Interface\\AddOns\\Details\\images\\minimap",
@@ -1036,14 +1036,14 @@ ns.donnees.fiches = {
 		},
 		doublons = {},
 		en = {
-			commandes = "",
+			commandes = "/tinythreat",
 			remarques = "",
-			resume = "Threat meter (duplicate of Naowh: Combat).",
+			resume = "Threat meter inside a Details! window (duplicate of the Naowh Forever: Combat meter).",
 		},
 		fr = {
-			commandes = "",
+			commandes = "/tinythreat",
 			remarques = "",
-			resume = "Compteur de menace (doublon de Naowh : Combat).",
+			resume = "Compteur de menace dans une fenêtre de Details! (doublon du compteur de Naowh Forever: Combat).",
 		},
 		icone = "Interface\\AddOns\\Details\\images\\minimap",
 		note_lien = "",
@@ -1051,7 +1051,7 @@ ns.donnees.fiches = {
 		titre_toc = "Details!: Tiny Threat (plugin)",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	Details_Vanguard = {
 		categories = {
@@ -1118,12 +1118,12 @@ ns.donnees.fiches = {
 		},
 		en = {
 			commandes = "/fishy",
-			remarques = "Duplicate of BetterFishing: keep only one enabled.",
+			remarques = "Duplicate of Better Fishing: keep only one enabled (Compare in the sheet).",
 			resume = "Fishing helper: louder bobber, lure buttons, easy casting, fishing statistics.",
 		},
 		fr = {
 			commandes = "/fishy",
-			remarques = "Doublon de BetterFishing : en garder un seul activé.",
+			remarques = "Doublon de Better Fishing : en garder un seul activé (Comparer dans la fiche).",
 			resume = "Aide à la pêche : bouchon plus bruyant, boutons d'appâts, lancer facile, statistiques de pêche.",
 		},
 		icone = "4777763",
@@ -1131,7 +1131,7 @@ ns.donnees.fiches = {
 		titre_toc = "FishyWashy",
 		type = "principal",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	ForeverClassGuide = {
 		categories = {
@@ -1351,6 +1351,35 @@ ns.donnees.fiches = {
 		type = "module",
 		utilite = "gadget",
 		verifie = "2026-11-15",
+	},
+	GearQuestForever_ItemStats = {
+		categories = {
+			"quests-leveling",
+			"equipment",
+		},
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/projects/1698950",
+		dependances = {
+			"GearQuestForever",
+		},
+		doublons = {},
+		en = {
+			commandes = "",
+			remarques = "Load on demand: normal for it to look inactive.",
+			resume = "Item stats for custom specs: GearQuest only loads it when needed.",
+		},
+		fr = {
+			commandes = "",
+			remarques = "Chargé à la demande : normal qu'il paraisse inactif.",
+			resume = "Statistiques des objets pour les spés personnalisées : GearQuest ne le charge que quand il en a besoin.",
+		},
+		icone = "Interface\\AddOns\\GearQuestForever\\Art\\GearQuest-Icon",
+		note_lien = "",
+		parent = "GearQuestForever",
+		titre_toc = "GearQuest Forever: Item Stats",
+		type = "module",
+		utilite = "gadget",
+		verifie = "2026-11-17",
 	},
 	GearQuestForever_Languages = {
 		categories = {
@@ -1589,6 +1618,32 @@ ns.donnees.fiches = {
 		utilite = "gadget",
 		verifie = "2026-11-15",
 	},
+	GrimoireAddonManager = {
+		categories = {
+			"user-interface",
+		},
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/grimoire-addon-manager",
+		dependances = {},
+		doublons = {},
+		en = {
+			commandes = "/gam (or /maa, /mesaddons)",
+			remarques = "Keep it enabled: it is what shows these sheets.",
+			resume = "Add-on manager: profiles, categories, search and a sheet for every add-on (this one!).",
+		},
+		fr = {
+			commandes = "/gam (ou /maa, /mesaddons)",
+			remarques = "Garde-le toujours activé : c'est lui qui affiche ces fiches.",
+			resume = "Gestionnaire d'add-ons : profils, catégories, recherche et une fiche pour chaque add-on (celle-ci !).",
+		},
+		icone = nil,
+		note_lien = "",
+		parent = nil,
+		titre_toc = "Grimoire Addon Manager",
+		type = "principal",
+		utilite = "confort",
+		verifie = "2026-11-17",
+	},
 	MinimapButtonButton = {
 		categories = {
 			"map-minimap",
@@ -1629,12 +1684,12 @@ ns.donnees.fiches = {
 		doublons = {},
 		en = {
 			commandes = "/nf (or /nao, /naowh), /nfquests (quests and rares by zone)",
-			remarques = "Replaces DungeonJournal and What's Training (disabled). Each module is switched on in /nf > Settings > Modules.",
+			remarques = "Replaces DungeonJournal and What's Training? (disabled). Each module is switched on in /nf > Settings > Modules.",
 			resume = "The Forever 'all-in-one': a shared window for its 15 modules (BiS, dungeons, what to learn, professions, AH, combat, comfort…).",
 		},
 		fr = {
 			commandes = "/nf (ou /nao, /naowh), /nfquests (quêtes et rares par zone)",
-			remarques = "Remplace DungeonJournal et What's Training (désactivés). Chaque module s'allume dans /nf > Réglages > Modules.",
+			remarques = "Remplace DungeonJournal et What's Training? (désactivés). Chaque module s'allume dans /nf > Réglages > Modules.",
 			resume = "Le « tout-en-un » de Forever : une fenêtre commune pour ses 15 modules (BiS, donjons, quoi apprendre, métiers, HV, combat, confort…).",
 		},
 		icone = "Interface\\AddOns\\NaowhForever\\Core\\Media\\LogoAddon.tga",
@@ -1755,12 +1810,12 @@ ns.donnees.fiches = {
 		},
 		doublons = {},
 		en = {
-			commandes = "",
+			commandes = "/nfdiscovery, /nfquests (quest list)",
 			remarques = "",
 			resume = "Library books, Cosy Sleeping Bag, quests and rares by zone (/nfquests).",
 		},
 		fr = {
-			commandes = "",
+			commandes = "/nfdiscovery, /nfquests (liste des quêtes)",
 			remarques = "",
 			resume = "Livres de bibliothèque, Sac de couchage douillet, quêtes et rares par zone (/nfquests).",
 		},
@@ -1770,7 +1825,7 @@ ns.donnees.fiches = {
 		titre_toc = "Naowh Forever: Discovery",
 		type = "module",
 		utilite = "indispensable",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	NaowhForever_DiscoveryData = {
 		categories = {
@@ -1820,12 +1875,12 @@ ns.donnees.fiches = {
 		},
 		doublons = {},
 		en = {
-			commandes = "",
+			commandes = "/nfdj (or /nfjournal)",
 			remarques = "",
 			resume = "Bosses, loot and quests of each dungeon (replaces DungeonJournal).",
 		},
 		fr = {
-			commandes = "",
+			commandes = "/nfdj (ou /nfjournal)",
 			remarques = "",
 			resume = "Boss, butin et quêtes de chaque donjon (remplace DungeonJournal).",
 		},
@@ -1835,7 +1890,7 @@ ns.donnees.fiches = {
 		titre_toc = "Naowh Forever: Dungeon Journal",
 		type = "module",
 		utilite = "indispensable",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	NaowhForever_JourneysData = {
 		categories = {
@@ -2044,14 +2099,14 @@ ns.donnees.fiches = {
 		},
 		doublons = {},
 		en = {
-			commandes = "",
+			commandes = "/nftraining",
 			remarques = "",
-			resume = "What to learn now and up to 60, talent builds (replaces What's Training).",
+			resume = "What to learn now and up to 60, nearest trainer, talent builds (replaces What's Training?).",
 		},
 		fr = {
-			commandes = "",
+			commandes = "/nftraining",
 			remarques = "",
-			resume = "Quoi apprendre maintenant et jusqu'au 60, builds de talents (remplace What's Training).",
+			resume = "Quoi apprendre maintenant et jusqu'au 60, maître le plus proche, builds de talents (remplace What's Training?).",
 		},
 		icone = "Interface\\AddOns\\NaowhForever\\Core\\Media\\LogoAddon.tga",
 		note_lien = "Site officiel aussi : https://naowh.gg/forever/",
@@ -2059,7 +2114,7 @@ ns.donnees.fiches = {
 		titre_toc = "Naowh Forever: Training Planner",
 		type = "module",
 		utilite = "indispensable",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	NaowhForever_Utilities = {
 		categories = {
@@ -2147,7 +2202,7 @@ ns.donnees.fiches = {
 		categories = {
 			"equipment",
 		},
-		confiance = "moyenne",
+		confiance = "haute",
 		curseforge = "https://www.curseforge.com/wow/addons/pawn",
 		dependances = {},
 		doublons = {},
@@ -2166,7 +2221,7 @@ ns.donnees.fiches = {
 		titre_toc = "Pawn",
 		type = "principal",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Plater = {
 		categories = {
@@ -2286,20 +2341,20 @@ ns.donnees.fiches = {
 		},
 		en = {
 			commandes = "/rxp",
-			remarques = "Duplicate of Zygor: enable only one leveling guide at a time.",
-			resume = "RestedXP: step-by-step leveling guide, with arrow and steps.",
+			remarques = "Duplicate of Zygor Guide Viewer (Forever): only one leveling guide enabled at a time.",
+			resume = "RestedXP Guides: step-by-step leveling guide, with arrow and steps.",
 		},
 		fr = {
 			commandes = "/rxp",
-			remarques = "Fait doublon avec Zygor : n'activer qu'un seul guide de leveling à la fois.",
-			resume = "RestedXP : guide de leveling pas à pas, avec flèche et étapes.",
+			remarques = "Doublon de Zygor Guide Viewer (Forever) : un seul guide de leveling actif à la fois.",
+			resume = "RestedXP Guides : guide de leveling pas à pas, avec flèche et étapes.",
 		},
 		icone = nil,
 		note_lien = "",
 		titre_toc = "RestedXP Guides",
 		type = "principal",
 		utilite = "indispensable",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	RareScanner = {
 		categories = {
@@ -2332,10 +2387,12 @@ ns.donnees.fiches = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {},
-		doublons = {},
+		doublons = {
+			"SpokenBooks",
+		},
 		en = {
 			commandes = "/sp (or /spoken), /spp (places), /spr (books and letters)",
 			remarques = "The Spoken_* and Spoken*Audio_frFR folders are its modules and French voices. It is normal for voice packs to look 'disabled' or 'out of date'.",
@@ -2347,11 +2404,11 @@ ns.donnees.fiches = {
 			resume = "Lit le jeu à voix haute (en français) : quêtes, discussions, lieux, livres, histoires des boss. Une file, un narrateur, un bouton.",
 		},
 		icone = "Interface\\AddOns\\Spoken\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		titre_toc = "Spoken",
 		type = "principal",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenBooks = {
 		categories = {
@@ -2360,7 +2417,9 @@ ns.donnees.fiches = {
 		confiance = "aucune",
 		curseforge = nil,
 		dependances = {},
-		doublons = {},
+		doublons = {
+			"Spoken",
+		},
 		en = {
 			commandes = "",
 			remarques = "This folder never loads: it can be moved to the trash (_a-supprimer).",
@@ -2383,8 +2442,8 @@ ns.donnees.fiches = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-readables",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2398,20 +2457,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des livres et lettres.",
 		},
 		icone = "Interface\\AddOns\\SpokenBooksAudio_frFR\\Textures\\AddonIcon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Books Audio: French",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenBossesAudio_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-bosses",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2425,20 +2484,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des histoires des boss : à garder activé.",
 		},
 		icone = "Interface\\AddOns\\SpokenBossesAudio_frFR\\Textures\\AddonIcon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken French Audio: Bosses",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenContributions = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2452,20 +2511,20 @@ ns.donnees.fiches = {
 			resume = "Garde les répliques récoltées pour les envoyer à spoken.quest/contribute (facultatif).",
 		},
 		icone = "Interface\\AddOns\\SpokenContributions\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Contributions",
 		type = "module",
 		utilite = "gadget",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenQuestsAudioAlliance_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-alliance",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2479,20 +2538,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des quêtes Alliance (inutile pour un perso Horde, mais sans gêne).",
 		},
 		icone = "Interface\\AddOns\\SpokenQuestsAudioAlliance_frFR\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "French Spoken Quests: Alliance",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenQuestsAudioGossip_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-gossip",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2506,20 +2565,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des discussions avec les PNJ.",
 		},
 		icone = "Interface\\AddOns\\SpokenQuestsAudioGossip_frFR\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "French Spoken Quests: Gossip",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenQuestsAudioHorde_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-horde",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2533,20 +2592,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des quêtes Horde.",
 		},
 		icone = "Interface\\AddOns\\SpokenQuestsAudioHorde_frFR\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "French Spoken Quests: Horde",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenQuestsAudioShared_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-quests-shared",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2560,20 +2619,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises des quêtes communes aux deux factions.",
 		},
 		icone = "Interface\\AddOns\\SpokenQuestsAudioShared_frFR\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "French Spoken Quests: Shared",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	SpokenZonesAudio_frFR = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken-french-audio-places",
 		dependances = {},
 		doublons = {},
 		en = {
@@ -2587,20 +2646,20 @@ ns.donnees.fiches = {
 			resume = "Voix françaises de l'histoire des zones (bêta).",
 		},
 		icone = "Interface\\AddOns\\SpokenZonesAudio_frFR\\Textures\\AddonIcon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Zones Audio: French",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Spoken_Bosses = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {
 			"Spoken",
 		},
@@ -2616,20 +2675,20 @@ ns.donnees.fiches = {
 			resume = "Histoires des boss des donjons et raids (Compendium d'Azeroth).",
 		},
 		icone = "Interface\\AddOns\\Spoken\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Bosses",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Spoken_Places = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {
 			"Spoken",
 		},
@@ -2645,20 +2704,20 @@ ns.donnees.fiches = {
 			resume = "Lit l'histoire des zones sur la carte (/spp).",
 		},
 		icone = "Interface\\AddOns\\Spoken_Places\\Textures\\AddonIcon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Places",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Spoken_Quests = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {
 			"Spoken",
 		},
@@ -2674,20 +2733,20 @@ ns.donnees.fiches = {
 			resume = "Lit les quêtes et les discussions.",
 		},
 		icone = "Interface\\AddOns\\Spoken_Quests\\icon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Quests",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Spoken_Readables = {
 		categories = {
 			"quests-leveling",
 			"audio-video",
 		},
-		confiance = "moyenne",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/spoken",
 		dependances = {
 			"Spoken",
 		},
@@ -2703,12 +2762,12 @@ ns.donnees.fiches = {
 			resume = "Lit les livres, lettres, notes et plaques (/spr).",
 		},
 		icone = "Interface\\AddOns\\Spoken_Readables\\Textures\\AddonIcon.tga",
-		note_lien = "La recherche du 15/11/2026 donne deux pages différentes (spoken, spoken-players-chat-tts) sans certitude : adresse laissée vide, à confirmer.",
+		note_lien = "",
 		parent = "Spoken",
 		titre_toc = "Spoken Readables",
 		type = "module",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	Syndicator = {
 		categories = {
@@ -2799,44 +2858,44 @@ ns.donnees.fiches = {
 		en = {
 			commandes = "/wt",
 			remarques = "DISABLED on purpose: duplicate of Naowh Forever: Training Planner.",
-			resume = "What's Training: list of spells available from your class trainer.",
+			resume = "What's Training?: list of spells available from your class trainer.",
 		},
 		fr = {
 			commandes = "/wt",
 			remarques = "DÉSACTIVÉ exprès : doublon de Naowh Forever : Training Planner.",
-			resume = "What's Training : liste des sorts disponibles chez ton maître de classe.",
+			resume = "What's Training? : liste des sorts disponibles chez ton maître de classe.",
 		},
 		icone = nil,
 		note_lien = "",
 		titre_toc = "What's Training?",
 		type = "principal",
 		utilite = "gadget",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 	ZephrasCollector = {
 		categories = {
 			"data-export",
 		},
-		confiance = "aucune",
-		curseforge = nil,
+		confiance = "haute",
+		curseforge = "https://www.curseforge.com/wow/addons/zephras-collector",
 		dependances = {},
 		doublons = {},
 		en = {
 			commandes = "/zephras",
-			remarques = "Optional: only useful if you use the Zephras site.",
-			resume = "Sends what you discover (NPCs, quests, loot) to zephras.com; Ctrl+C on an item gives its link.",
+			remarques = "Nothing leaves the game until you upload your save yourself (zephras.com/upload or its optional app). While you stand still out of combat it queries the server about quests: turn it off in /zephras (\"Ask for quests Zephras lacks while I stand still\").",
+			resume = "Records the NPCs, quests, loot and places you discover for the free zephras.com database; Ctrl+C on an item, spell or NPC copies its link.",
 		},
 		fr = {
 			commandes = "/zephras",
-			remarques = "Facultatif : utile seulement si tu te sers du site Zephras.",
-			resume = "Envoie ce que tu découvres (PNJ, quêtes, butin) au site zephras.com ; Ctrl+C sur un objet donne son lien.",
+			remarques = "Rien ne part du jeu tant que tu n'envoies pas toi-même ta sauvegarde (zephras.com/upload ou son appli facultative). Immobile hors combat, il interroge le serveur sur des quêtes : à couper dans /zephras (« Ask for quests Zephras lacks while I stand still »).",
+			resume = "Note les PNJ, quêtes, butins et lieux que tu découvres pour la base gratuite zephras.com ; Ctrl+C sur un objet, un sort ou un PNJ copie son lien.",
 		},
 		icone = nil,
-		note_lien = "Add-on d'un site tiers : pas de page CurseForge connue.",
+		note_lien = "",
 		titre_toc = "Zephras Collector",
 		type = "principal",
 		utilite = "gadget",
-		verifie = "2026-11-15",
+		verifie = "2026-11-17",
 	},
 	ZygorGuidesViewerForever = {
 		categories = {
@@ -2851,85 +2910,292 @@ ns.donnees.fiches = {
 		},
 		en = {
 			commandes = "Minimap button",
-			remarques = "Duplicate of RestedXP: enable only one leveling guide at a time.",
-			resume = "Zygor: leveling guide (free Forever version), with arrow and steps.",
+			remarques = "The Zygor Client is optional: it is only used to install and update the guides. Duplicate of RestedXP Guides: only one leveling guide enabled at a time.",
+			resume = "Zygor Guide Viewer (Forever): leveling guide with arrow and steps. The Forever guides need the Zygor Elite subscription.",
 		},
 		fr = {
 			commandes = "Bouton de la minicarte",
-			remarques = "Fait doublon avec RestedXP : n'activer qu'un seul guide de leveling à la fois.",
-			resume = "Zygor : guide de leveling (version gratuite Forever), avec flèche et étapes.",
+			remarques = "Le Zygor Client est facultatif : il sert seulement à installer et mettre à jour les guides. Doublon de RestedXP Guides : un seul guide de leveling actif à la fois.",
+			resume = "Zygor Guide Viewer (Forever) : guide de leveling avec flèche et étapes. Les guides Forever demandent l'abonnement Zygor Elite.",
 		},
 		icone = "Interface\\Addons\\ZygorGuidesViewerForever\\Skins\\addon-icon",
 		note_lien = "Pas de page CurseForge du guide lui-même ; site officiel : https://zygorguides.com/",
 		titre_toc = "Zygor Guide Viewer (Forever)",
 		type = "principal",
 		utilite = "confort",
-		verifie = "2026-11-15",
+		verifie = "2026-11-19",
 	},
 }
 ns.donnees.doublons = {
 	{
-		en = "Two fishing helpers: keep only one enabled.",
+		conseil = "FishyWashy",
+		en = {
+			plus = {
+				BetterFishing = "Hides NPC names and health bars while fishing, allows the double-click while mounted, and casts then hooks with the same key (soft targeting).",
+				FishyWashy = "Applies the best bait by itself before casting, recasts Levitate for priests, keeps sound on in the background, fishing statistics (session, total, zones, loot).",
+			},
+			pourquoi = "FishyWashy does almost everything Better Fishing does (cast with a double-click or a key, reel in with right-click without aiming at the bobber, louder splash, auto loot) and adds bait, statistics and Levitate. Both take the double-click: only one at a time.",
+			texte = "Two fishing helpers (double-click to cast, louder bobber): keep only one enabled.",
+		},
 		entre = {
 			"BetterFishing",
 			"FishyWashy",
 		},
-		fr = "Deux aides à la pêche : en garder une seule activée.",
+		fr = {
+			plus = {
+				BetterFishing = "Cache les noms et barres de vie des PNJ pendant la pêche, permet le double-clic même à dos de monture, et lance puis ferre avec la même touche (ciblage doux).",
+				FishyWashy = "Pose tout seul le meilleur appât avant de lancer, relance Lévitation pour les prêtres, garde le son en arrière-plan, statistiques de pêche (session, total, zones, butin).",
+			},
+			pourquoi = "FishyWashy fait presque tout ce que fait Better Fishing (lancer au double-clic ou à une touche, ferrer au clic droit sans viser le bouchon, son plus fort, butin automatique) et ajoute les appâts, les statistiques et Lévitation. Les deux prennent le double-clic : un seul à la fois.",
+			texte = "Deux aides à la pêche (double-clic pour lancer, son du bouchon plus fort) : en garder une seule activée.",
+		},
+		id = "peche",
+		sources = {
+			"https://www.curseforge.com/wow/addons/better-fishing",
+			"https://github.com/veiset/fishywashy",
+			"code des deux add-ons installés",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Two leveling guides: only one at a time.",
+		conseil = "choix",
+		en = {
+			plus = {
+				RXPGuides = "Fast class leveling routes, one-time purchase (levels 1 to 20 free).",
+				ZygorGuidesViewerForever = "Forever guides with the Zygor Elite subscription (required); also: talent advisor, travel system, dungeon guides.",
+			},
+			pourquoi = "Your choice: RestedXP Guides and Zygor Guide Viewer (Forever) each show steps and an arrow; both together get in each other's way. Keep both to compare, but enable only one at a time.",
+			texte = "Two leveling guides: only one enabled at a time.",
+		},
 		entre = {
 			"RXPGuides",
 			"ZygorGuidesViewerForever",
 		},
-		fr = "Deux guides de leveling : un seul à la fois.",
+		fr = {
+			plus = {
+				RXPGuides = "Itinéraires de leveling rapides par classe, achat unique (niveaux 1 à 20 gratuits).",
+				ZygorGuidesViewerForever = "Guides Forever avec l'abonnement Zygor Elite (obligatoire) ; en plus : conseiller de talents, système de voyage, guides de donjons.",
+			},
+			pourquoi = "Au choix : RestedXP Guides et Zygor Guide Viewer (Forever) affichent chacun des étapes et une flèche ; les deux ensemble se gênent. Garde-les pour comparer, mais n'en active qu'un à la fois.",
+			texte = "Deux guides de leveling : un seul actif à la fois.",
+		},
+		id = "guides",
+		sources = {
+			"https://shop.restedxp.com/forever/",
+			"https://zygorguides.com/forever",
+			"https://zygorguides.com/blog/zygors-world-of-warcraft-forever-guides-are-now-available/",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Same dungeon journal; DungeonJournal is disabled on purpose.",
+		conseil = "NaowhForever_DungeonJournal",
+		en = {
+			plus = {
+				ForeverDungeonJournal = "Quest givers placed on the map and a spoiler-free 'RPG' mode (pages unlocked after the last boss); /dj.",
+				NaowhForever_DungeonJournal = "Marks your BiS gear in the loot, boss tips, kill counts, boss map; /nfdj.",
+			},
+			pourquoi = "Naowh Forever: Dungeon Journal shows the same as DungeonJournal (bosses, loot and quests of every dungeon) and adds your BiS, boss tips and kill counts. DungeonJournal can stay disabled.",
+			texte = "Two dungeon journals (bosses, loot, quests): one is enough.",
+		},
 		entre = {
 			"ForeverDungeonJournal",
 			"NaowhForever_DungeonJournal",
 		},
-		fr = "Même journal de donjons ; DungeonJournal est désactivé exprès.",
+		fr = {
+			plus = {
+				ForeverDungeonJournal = "Donneurs de quêtes placés sur la carte et mode « RPG » sans spoiler (pages débloquées après le dernier boss) ; /dj.",
+				NaowhForever_DungeonJournal = "Marque ton équipement BiS dans le butin, conseils par boss, nombre de victoires, carte des boss ; /nfdj.",
+			},
+			pourquoi = "Naowh Forever: Dungeon Journal montre la même chose que DungeonJournal (boss, butin, quêtes de chaque donjon) et ajoute ton BiS, des conseils par boss et tes victoires. DungeonJournal peut rester désactivé.",
+			texte = "Deux journaux de donjons (boss, butin, quêtes) : un seul suffit.",
+		},
+		id = "journal",
+		sources = {
+			"https://www.curseforge.com/wow/addons/dungeonjournal",
+			"https://github.com/naowh-gaming/NaowhForever",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Same list of spells to learn; What's Training is disabled on purpose.",
+		conseil = "NaowhForever_Training",
+		en = {
+			plus = {
+				NaowhForever_Training = "Nearest trainer, spells of the next levels up to 60, talent builds; /nftraining.",
+				WhatsTraining = "A tab in the spellbook, the total cost per section, hide a spell with a right-click; on Forever: profession recipes and weapon trainers.",
+			},
+			pourquoi = "Naowh Forever: Training Planner also shows what you can learn and what it costs, and adds the nearest trainer, the road to 60 and talent builds. What's Training? can stay disabled.",
+			texte = "Two lists of spells to learn at the trainer: one is enough.",
+		},
 		entre = {
 			"WhatsTraining",
 			"NaowhForever_Training",
 		},
-		fr = "Même liste de sorts à apprendre ; What's Training est désactivé exprès.",
+		fr = {
+			plus = {
+				NaowhForever_Training = "Maître le plus proche, sorts des niveaux suivants jusqu'au 60, builds de talents ; /nftraining.",
+				WhatsTraining = "Un onglet dans le grimoire, le total à payer par section, masquer un sort d'un clic droit ; sur Forever : recettes de métiers et maîtres d'armes.",
+			},
+			pourquoi = "Naowh Forever: Training Planner montre aussi ce que tu peux apprendre et combien ça coûte, et ajoute le maître le plus proche, la suite jusqu'au 60 et des builds de talents. What's Training? peut rester désactivé.",
+			texte = "Deux listes des sorts à apprendre chez le maître : une seule suffit.",
+		},
+		id = "entrainement",
+		sources = {
+			"https://www.curseforge.com/wow/addons/whats-training",
+			"https://github.com/naowh-gaming/NaowhForever",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Two threat meters.",
+		conseil = "NaowhForever_Combat",
+		en = {
+			plus = {
+				Details_TinyThreat = "Threat inside a Details! window (Plugins menu of the orange cogwheel): percent or value, 110% / 130% thresholds, target or focus; /tinythreat.",
+				NaowhForever_Combat = "Threat Meter with a warning before you pull aggro, plus consumable bar, swing timer, PvP, raid debuffs, druid mana, blessings... (one switch per module).",
+			},
+			pourquoi = "Keep Naowh Forever: Combat (it has many other tools); its Threat Meter ranks the group and warns before you pull aggro. To have only one meter: disable Details!: Tiny Threat, or turn off the Threat Meter in the Naowh Forever: Combat modules if you prefer threat inside the Details! window.",
+			texte = "Two threat meters: show only one.",
+		},
 		entre = {
 			"Details_TinyThreat",
 			"NaowhForever_Combat",
 		},
-		fr = "Deux compteurs de menace.",
+		fr = {
+			plus = {
+				Details_TinyThreat = "La menace dans une fenêtre de Details! (menu Plugins de la roue orange) : pourcentage ou valeur, seuils 110 % / 130 %, cible ou focalisation ; /tinythreat.",
+				NaowhForever_Combat = "Threat Meter avec alerte avant de prendre l'aggro, plus barre de consommables, swing timer, PvP, debuffs de raid, mana du druide, bénédictions… (un interrupteur par module).",
+			},
+			pourquoi = "Garde Naowh Forever: Combat (il a bien d'autres outils) ; son Threat Meter classe le groupe et prévient avant de prendre l'aggro. Pour n'avoir qu'un compteur : désactive Details!: Tiny Threat, ou coupe le Threat Meter dans les modules de Naowh Forever: Combat si tu préfères la menace dans la fenêtre de Details!.",
+			texte = "Deux compteurs de menace : n'en afficher qu'un.",
+		},
+		id = "menace",
+		sources = {
+			"https://github.com/naowh-gaming/NaowhForever",
+			"https://mein-mmo.de/en/wow-forever-addons-the-10-most-important-mods-and-how-to-install-them,1593699/6/",
+		},
+		un_seul = false,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Two AH selling helpers: either is enough.",
+		conseil = "choix",
+		en = {
+			plus = {
+				Auctionator = "Shopping lists, full price scan, prices in tooltips, history, crafting reagent costs, cancel undercut auctions; /atr.",
+				NaowhForever_Market = "Panel beside the game's AH, bags sorted by value, Farm / Reagents window with two-week price charts.",
+			},
+			pourquoi = "Your choice: to sell fast, Naowh Forever: The Market is enough (bags sorted by value, price just under the others, one-click posting). To buy and track prices, Auctionator goes further; ForeverGuide also uses it for prices. Only one panel at a time at the AH.",
+			texte = "Two auction house helpers: either one is enough.",
+		},
 		entre = {
 			"Auctionator",
 			"NaowhForever_Market",
 		},
-		fr = "Deux aides à la vente à l'HV : l'un ou l'autre suffit.",
+		fr = {
+			plus = {
+				Auctionator = "Listes d'achats, analyse complète des prix, prix dans les infobulles, historique, coût des composants d'artisanat, annulation des ventes battues ; /atr.",
+				NaowhForever_Market = "Panneau à côté de l'HV du jeu, sacs triés par valeur, fenêtre Farm / Composants avec courbes de prix sur deux semaines.",
+			},
+			pourquoi = "Au choix : pour vendre vite, Naowh Forever: The Market suffit (sacs triés par valeur, prix un peu sous les autres, mise en vente d'un clic). Pour acheter et suivre les prix, Auctionator va plus loin ; ForeverGuide s'en sert aussi pour les prix. Un seul panneau à la fois à l'HV.",
+			texte = "Deux aides à l'hôtel des ventes : l'une ou l'autre suffit.",
+		},
+		id = "hv",
+		sources = {
+			"https://addons.wago.io/addons/auctionator",
+			"https://github.com/naowh-gaming/NaowhForever",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Partly overlap (what to learn, talents).",
+		conseil = "les_deux",
+		en = {
+			plus = {
+				ForeverClassGuide = "Step-by-step talents from level 1 to 51, trainer spells marked 'buy / optional / skip', buff food, campsite, professions 1-300, Legacy points.",
+				NaowhForever_Training = "Nearest trainer and what you still have to learn now and up to 60.",
+			},
+			pourquoi = "Both can stay: they overlap on talents and trainer spells, but ForeverGuide also covers food, campsite, professions and Legacy.",
+			texte = "Partly overlap (what to learn, talents).",
+		},
 		entre = {
 			"ForeverClassGuide",
 			"NaowhForever_Training",
 		},
-		fr = "Se recoupent en partie (quoi apprendre, talents).",
+		fr = {
+			plus = {
+				ForeverClassGuide = "Talents pas à pas du niveau 1 à 51, sorts du maître avec « à acheter / facultatif / à sauter », nourriture de buff, camp, métiers 1-300, points Legacy.",
+				NaowhForever_Training = "Maître le plus proche et ce qu'il te reste à apprendre maintenant et jusqu'au 60.",
+			},
+			pourquoi = "Les deux peuvent rester : ils se recoupent sur les talents et les sorts du maître, mais ForeverGuide couvre aussi la nourriture, le camp, les métiers et Legacy.",
+			texte = "Se recoupent en partie (quoi apprendre, talents).",
+		},
+		id = "classe",
+		sources = {
+			"https://www.curseforge.com/wow/addons/foreverguide",
+			"https://github.com/naowh-gaming/NaowhForever",
+		},
+		un_seul = false,
+		verifie = "2026-11-19",
 	},
 	{
-		en = "Library books are in both.",
+		conseil = "les_deux",
+		en = {
+			plus = {
+				ForeverSecrets = "Hidden quests and collectibles; books with coordinates, screenshots and per-character progress.",
+				NaowhForever_Discovery = "List of every quest by zone with your progress, rares marked on the map with an alert; /nfdiscovery, /nfquests.",
+			},
+			pourquoi = "Both can stay: they overlap on library books and the Cozy Sleeping Bag, but ForeverSecrets has other secrets and Naowh Forever: Discovery the quest list and rares. For the books, follow only one.",
+			texte = "Library books and the Cozy Sleeping Bag are in both.",
+		},
 		entre = {
 			"ForeverSecrets",
 			"NaowhForever_Discovery",
 		},
-		fr = "Les livres de bibliothèque sont dans les deux.",
+		fr = {
+			plus = {
+				ForeverSecrets = "Quêtes cachées et objets à collectionner ; livres avec coordonnées, captures et progression par personnage.",
+				NaowhForever_Discovery = "Liste de toutes les quêtes par zone avec ta progression, rares marqués sur la carte avec alerte ; /nfdiscovery, /nfquests.",
+			},
+			pourquoi = "Les deux peuvent rester : ils se recoupent sur les livres de bibliothèque et le Cozy Sleeping Bag, mais ForeverSecrets a d'autres secrets et Naowh Forever: Discovery la liste des quêtes et les rares. Pour les livres, suis-en un seul.",
+			texte = "Les livres de bibliothèque et le Cozy Sleeping Bag sont dans les deux.",
+		},
+		id = "secrets",
+		sources = {
+			"https://www.curseforge.com/wow/addons/foreversecrets",
+			"https://github.com/naowh-gaming/NaowhForever",
+		},
+		un_seul = false,
+		verifie = "2026-11-19",
+	},
+	{
+		conseil = "Spoken",
+		en = {
+			plus = {
+				Spoken = "Reads quests, gossip, places, books and letters aloud; /sp.",
+				SpokenBooks = "Nothing: this folder only holds its .toc now.",
+			},
+			pourquoi = "Spoken already reads books (Spoken_Readables module). Spoken Books (now in Spoken) is an old empty folder that never loads: it can stay disabled.",
+			texte = "Old empty folder: Spoken Books is now part of Spoken.",
+		},
+		entre = {
+			"SpokenBooks",
+			"Spoken",
+		},
+		fr = {
+			plus = {
+				Spoken = "Lit à voix haute les quêtes, discussions, lieux, livres et lettres ; /sp.",
+				SpokenBooks = "Rien : ce dossier ne contient plus que son .toc.",
+			},
+			pourquoi = "Spoken lit déjà les livres (module Spoken_Readables). Spoken Books (now in Spoken) est un ancien dossier vide qui ne se charge jamais : il peut rester désactivé.",
+			texte = "Ancien dossier vide : Spoken Books est maintenant dans Spoken.",
+		},
+		id = "spoken_books",
+		sources = {
+			"SpokenBooks.toc installé",
+		},
+		un_seul = true,
+		verifie = "2026-11-19",
 	},
 }

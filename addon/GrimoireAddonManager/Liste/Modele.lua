@@ -100,6 +100,20 @@ function M.construire()
 	return M
 end
 
+-- Après un import de fiches (ou un retour aux fiches d'origine) : chaque entrée relit sa fiche et sa catégorie.
+function M.majFiches()
+	if not M.liste then return end
+	local categories_connues = ns.donnees.categories
+	local autres = ui().categorie_autres
+	for _, e in ipairs(M.liste) do e.fiche = ns.Fiches.obtenir(e.nom) end
+	for _, e in ipairs(M.racines) do
+		local c = e.fiche and e.fiche.categories and e.fiche.categories[1]
+		e.categorie = (c and categories_connues[c]) and c or autres
+		for _, m in ipairs(e.modules) do m.categorie = e.categorie end
+	end
+	if ns.Fenetre and ns.Fenetre.estOuverte and ns.Fenetre.estOuverte() then ns.Fenetre.rafraichir() end
+end
+
 local function pret()
 	if not M.liste then M.construire() end
 	return M

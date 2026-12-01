@@ -365,7 +365,8 @@ local function texteBadges(e)
 	for _, id in ipairs(ns.Recherche.badges(e)) do
 		if #morceaux < max and not (id == "inutile" and e.inutile) then
 			local r, g, b = S.hex(L.badge_couleurs[id])
-			morceaux[#morceaux + 1] = string.format("|cff%02x%02x%02x%s|r",
+			local marque = ns.donnees.reglages.interface.doublons.badges_marques[id] and (ns.Doublons.marque() .. " ") or ""
+			morceaux[#morceaux + 1] = marque .. string.format("|cff%02x%02x%02x%s|r",
 				math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5), ns.T("badge.court." .. id))
 		end
 	end
@@ -562,6 +563,7 @@ function V.completerInfobulle(ligne, e)
 		for _, id in ipairs(ids) do noms[#noms + 1] = ns.T("badge.court." .. id) end
 		ajouter(ns.T("infobulle.badges", table.concat(noms, ui().liste.separateur_liste)), "dore_clair")
 	end
+	if #ns.Doublons.pairesDe(e.nom) > 0 then ajouter(ns.T("infobulle.comparer"), "texte_eteint") end
 	local etiquettes = R.etiquettes(e.nom)
 	if #etiquettes > 0 then
 		ajouter(ns.T("infobulle.etiquettes", table.concat(etiquettes, ui().liste.separateur_liste)), "dore")

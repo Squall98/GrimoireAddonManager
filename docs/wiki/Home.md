@@ -15,6 +15,7 @@
 | [📖 The window](en/The-window.md) | Columns, filters, sort, search, badges, gestures |
 | [📜 Sheets](en/Sheets.md) | Tooltip, sheet parts, your note, editing |
 | [🎒 Profiles](en/Profiles.md) | Apply, lock, compare, share, macros, suggestions |
+| [🔁 Share profiles, sheets by AI](en/Export-and-import.md) | Give profiles to friends, AI prompt for sheets, preview, undo |
 | [⌨️ Commands](en/Commands.md) | Every `/gam` sub-command |
 | [⚙️ Options](en/Options.md) | Every option, tab by tab |
 | [🐞 Errors and troubleshooting](en/Errors-and-troubleshooting.md) | Error window, memory, CPU, safe mode |
@@ -28,6 +29,7 @@
 | [📖 La fenêtre](fr/The-window.md) | Colonnes, filtres, tri, recherche, badges, gestes |
 | [📜 Les fiches](fr/Sheets.md) | Infobulle, parties de la fiche, ta note, modifier |
 | [🎒 Les profils](fr/Profiles.md) | Appliquer, verrouiller, comparer, partager, macros, propositions |
+| [🔁 Partager des profils, fiches par IA](fr/Export-and-import.md) | Donner des profils, prompt IA pour les fiches, aperçu, annulation |
 | [⌨️ Commandes](fr/Commands.md) | Toutes les sous-commandes de `/gam` |
 | [⚙️ Options](fr/Options.md) | Toutes les options, onglet par onglet |
 | [🐞 Erreurs et dépannage](fr/Errors-and-troubleshooting.md) | Fenêtre des erreurs, mémoire, processeur, mode dépannage |

@@ -30,7 +30,9 @@
    "optlangue.enUS",
    "fiche.partie.badges",
    "nom",
-   "nom_court"
+   "nom_court",
+   "partage.ia.decrit.utilite",
+   "partage.ia.decrit.curseforge"
   ],
   "mots_francais": [
    "le",

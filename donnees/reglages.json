@@ -98,7 +98,10 @@
   "antiseche",
   "visite",
   "diag",
-  "trace"
+  "trace",
+  "partage",
+  "ia",
+  "comparer"
  ],
  "defauts": {
   "langue": {
@@ -272,6 +275,13 @@
   },
   "options": {
    "avances": false
+  },
+  "partage": {
+   "ia_portee": "tous",
+   "ia_fiches": true,
+   "apercu_max": 400,
+   "extrait": 70,
+   "sauvegarde_perso": false
   }
  },
  "journal_niveaux": {
@@ -647,7 +657,10 @@
     "decalage_y": 0
    },
    "hauteur_outils_note": 22,
-   "largeur_outil_note": 90
+   "largeur_outil_note": 90,
+   "largeur_effacer": 90,
+   "hauteur_effacer": 18,
+   "largeur_outil_comparer": 150
   },
   "liste": {
    "hauteur_champ": 24,
@@ -655,7 +668,6 @@
    "ecart": 4,
    "marge_puce": 12,
    "largeur_bouton_tri": 160,
-   "largeur_options": 76,
    "largeur_effacer": 22,
    "marge_puce_texte": 16,
    "filtres_ordre": [
@@ -690,6 +702,7 @@
     "nouveau",
     "mis_a_jour",
     "doublon",
+    "doublon_connu",
     "essai",
     "verrou",
     "desinstaller",
@@ -703,7 +716,8 @@
     "essai": "#d9a8ff",
     "desinstaller": "#ff8a8a",
     "inutile": "#9a9078",
-    "verrou": "#ffd100"
+    "verrou": "#ffd100",
+    "doublon_connu": "#d9b27a"
    },
    "etoile": {
     "image": "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1",
@@ -765,7 +779,6 @@
    "largeur_valeur": 60,
    "retrait": 8,
    "hauteur_commandes": 96,
-   "niveau_volet": 30,
    "suggestions_suffixes": [
     "2",
     "x",
@@ -780,7 +793,6 @@
     "effacer_journal",
     "effacer_erreurs"
    ],
-   "largeur_retour": 90,
    "nom_page": "MesAddonsPageOptions",
    "largeur_onglet": 120,
    "hauteur_onglet": 28,
@@ -788,7 +800,72 @@
    "ecart_groupe": 12,
    "alpha_zebre": 0.05,
    "marge_carte": 6,
-   "hauteur_avances": 26
+   "hauteur_avances": 26,
+   "fenetre": {
+    "nom_cadre": "GrimoireAddonManagerOptions",
+    "strate": "DIALOG",
+    "largeur": 640,
+    "hauteur": 560,
+    "marge": 12,
+    "hauteur_entete": 34,
+    "ecart_principale": 8,
+    "taille_croix": 24,
+    "largeur_bouton_wiki": 120,
+    "hauteur_bouton": 24,
+    "hauteur_wiki": 92,
+    "cle_memoire": "options",
+    "position_defaut": {
+     "point": "CENTER",
+     "x": 0,
+     "y": 0
+    }
+   },
+   "curseur": {
+    "pas_min": 12,
+    "largeur": 150,
+    "hauteur": 17,
+    "largeur_valeur": 56,
+    "fond": "Interface\\Buttons\\UI-SliderBar-Background",
+    "bord": "Interface\\Buttons\\UI-SliderBar-Border",
+    "pouce": "Interface\\Buttons\\UI-SliderBar-Button-Horizontal",
+    "taille_pouce": 32,
+    "taille_tuile": 8,
+    "taille_bord": 8,
+    "retrait_h": 3,
+    "retrait_v": 6
+   },
+   "bulle": {
+    "ancre": "ANCHOR_RIGHT",
+    "couleur_titre": "dore_clair"
+   },
+   "wiki": {
+    "base": "https://mahora.gitbook.io/grimoire-addon-manager-gam/",
+    "langues": {
+     "frFR": "francais",
+     "enUS": "english"
+    },
+    "repli": "enUS",
+    "page": "options",
+    "ancres": {
+     "frFR": {
+      "fenetre": "fenetre",
+      "liste": "liste",
+      "fiches": "fiches",
+      "profils": "profils",
+      "erreurs": "erreurs"
+     },
+     "enUS": {
+      "fenetre": "window",
+      "liste": "list",
+      "fiches": "sheets",
+      "profils": "profiles",
+      "erreurs": "errors"
+     }
+    },
+    "modele": "%s%s/%s",
+    "modele_ancre": "%s#%s"
+   },
+   "niveau_wiki": 10
   },
   "erreurs": {
    "nom_cadre": "MesAddonsErreurs",
@@ -918,7 +995,9 @@
    "retrait_ligne": 10,
    "haut_cmd": 6,
    "ecart_desc": 3,
-   "alpha_zebre": 0.05
+   "alpha_zebre": 0.05,
+   "icone_entete": "Interface\\Icons\\INV_Misc_Note_01",
+   "retrait_icone": 3
   },
   "visite": {
    "nom_bulle": "MesAddonsVisite",
@@ -958,7 +1037,114 @@
    "taille_fleche": 12,
    "fleche": "Interface\\ChatFrame\\ChatFrameExpandArrow"
   },
-  "largeur_bouton_langue": 34
+  "largeur_bouton_langue": 34,
+  "partage": {
+   "nom_cadre": "GrimoireAddonManagerPartage",
+   "largeur": 940,
+   "hauteur": 720,
+   "marge": 12,
+   "ecart": 6,
+   "hauteur_titre": 34,
+   "largeur_colonne": 210,
+   "largeur_texte_min": 600,
+   "hauteur_texte": 220,
+   "cases_max": 12,
+   "cases_par_ligne": 3,
+   "largeur_case": 225,
+   "hauteur_case_ligne": 22,
+   "largeur_bouton": 130,
+   "largeur_bouton_pied": 96,
+   "portees": [
+    "tous",
+    "sans_fiche",
+    "coches"
+   ],
+   "texte_portee": "partage.bouton.portee_%s",
+   "hauteur_ligne_profil": 22,
+   "famille_fiches": "fiches",
+   "fenetres": {
+    "partage": {
+     "nom_cadre": "GrimoireAddonManagerPartage",
+     "famille": "reglages",
+     "boutons": [
+      "exporter",
+      "verifier",
+      "annuler",
+      "vider"
+     ],
+     "textes": {
+      "titre": "partage.titre",
+      "aide_bas": "partage.aide_bas",
+      "depart": "partage.msg.depart",
+      "apercu_vide": "partage.apercu_vide",
+      "liste": "partage.profils_titre"
+     },
+     "liste": "profils",
+     "perso": true,
+     "lignes": 10
+    },
+    "ia": {
+     "nom_cadre": "GrimoireAddonManagerFichesIA",
+     "famille": "fiches",
+     "boutons": [
+      "prompt",
+      "portee",
+      "verifier",
+      "annuler",
+      "origine",
+      "vider"
+     ],
+     "aides": {
+      "verifier": "ia.aide.verifier",
+      "annuler": "ia.aide.annuler"
+     },
+     "textes": {
+      "titre": "ia.titre",
+      "aide_bas": "ia.aide_bas",
+      "depart": "ia.msg.depart",
+      "apercu_vide": "ia.apercu_vide",
+      "liste": "ia.liste_titre"
+     },
+     "liste": "addons",
+     "recherche": true,
+     "lignes": 9,
+     "oublier_en_fermant": true
+    }
+   },
+   "pas_liste": 3
+  },
+  "largeur_bouton_options": 84,
+  "touche_echap": "ESCAPE",
+  "doublons": {
+   "marque": "|TInterface\\DialogFrame\\UI-Dialog-Icon-AlertNew:0|t",
+   "badges_marques": {
+    "doublon": true,
+    "doublon_connu": true
+   },
+   "fenetre": {
+    "nom_cadre": "GrimoireAddonManagerComparer",
+    "strate": "DIALOG",
+    "largeur": 780,
+    "hauteur": 500,
+    "marge": 12,
+    "ecart": 8,
+    "ecart_titre": 3,
+    "hauteur_entete": 34,
+    "hauteur_conseil": 92,
+    "taille_croix": 24,
+    "hauteur_bouton": 24,
+    "largeur_bouton": 150,
+    "largeur_bouton_seul": 170,
+    "largeur_fleche": 40,
+    "largeur_compte": 60,
+    "cle_memoire": "comparer",
+    "position_defaut": {
+     "point": "CENTER",
+     "x": 0,
+     "y": 0
+    }
+   }
+  }
  },
  "profils": {
   "id_tout": "@tout",
@@ -1109,7 +1295,9 @@
      "favori",
      "desinstaller",
      "sansfiche",
-     "vus"
+     "vus",
+     "ia",
+     "comparer"
     ]
    },
    {
@@ -1117,7 +1305,8 @@
     "sous": [
      "profils",
      "profil",
-     "verrou"
+     "verrou",
+     "partage"
     ]
    },
    {
@@ -1264,5 +1453,280 @@
    "ligne1",
    "entete1"
   ]
+ },
+ "partage": {
+  "version_reglages": 1,
+  "version_fiches": 1,
+  "entete_reglages": "GAM-REGLAGES",
+  "entete_fiches": "GAM-FICHES",
+  "fin_reglages": "GAM-FIN",
+  "fin_fiches": "GAM-FIN",
+  "separateur_type": ":",
+  "egal": "=",
+  "separateur_champs": ";",
+  "separateur_liste": ",",
+  "motif_liste": "[^,]+",
+  "motif_morceau": "[^;]+",
+  "motif_champ_reglage": "^([%w_]+)=(.*)$",
+  "motif_type": "^([%w_%-]+):(.*)$",
+  "motif_entete": "^([%w%-]+):(%d+)$",
+  "a_echapper": "[%%;=,|:%c]",
+  "modulo_controle": 16777216,
+  "format_controle": "%06x",
+  "lignes_max": 20000,
+  "fiches_max": 400,
+  "dossier_max": 64,
+  "motif_dossier": "^[%w_%-%.]+$",
+  "barre": "|",
+  "barre_remplacee": "/",
+  "suite": "…",
+  "noms_apercu": 8,
+  "separateur_apercu": ", ",
+  "types": {
+   "profil": "profil",
+   "actuel": "actuel",
+   "verrous": "verrous",
+   "note": "note",
+   "etiquettes": "etiquettes",
+   "utilite": "utilite",
+   "favoris": "favoris",
+   "desinstaller": "desinstaller",
+   "option": "option"
+  },
+  "ordre": {
+   "profil": [
+    "nom",
+    "icone",
+    "couleur",
+    "modules",
+    "note",
+    "addons"
+   ],
+   "actuel": [
+    "nom"
+   ],
+   "liste": [
+    "liste"
+   ],
+   "note": [
+    "addon",
+    "texte"
+   ],
+   "etiquettes": [
+    "addon",
+    "liste"
+   ],
+   "utilite": [
+    "addon",
+    "valeur"
+   ],
+   "option": [
+    "chemin",
+    "type",
+    "valeur"
+   ],
+   "fin": [
+    "lignes",
+    "controle"
+   ]
+  },
+  "ordre_de": {
+   "profil": "profil",
+   "actuel": "actuel",
+   "verrous": "liste",
+   "favoris": "liste",
+   "desinstaller": "liste",
+   "note": "note",
+   "etiquettes": "etiquettes",
+   "utilite": "utilite",
+   "option": "option"
+  },
+  "lettres_type": {
+   "boolean": "b",
+   "number": "n",
+   "string": "s",
+   "table": "l"
+  },
+  "motif_icone": "^Interface\\Icons\\[%w_%-]+$",
+  "liste_option_max": 20,
+  "valeur_option_max": 200,
+  "type_commandes": "commandes",
+  "options_jamais": {},
+  "genre_reglages": "reglages",
+  "genre_fiches": "fiches",
+  "genre_origine": "origine",
+  "section_options": "options",
+  "sections_fiches": [
+   "fr",
+   "en",
+   "liens",
+   "classement"
+  ],
+  "section_origine": "origine",
+  "suites_options": [
+   "peindre",
+   "echap",
+   "minicarte",
+   "commandes",
+   "disposer"
+  ],
+  "format_date": "%Y-%m-%d %H:%M",
+  "format_date_verifie": "%Y-%m-%d",
+  "langues_fiche": [
+   "fr",
+   "en"
+  ],
+  "champs_texte": [
+   "resume",
+   "commandes",
+   "remarques"
+  ],
+  "champs_simples": [
+   "curseforge",
+   "categories",
+   "utilite",
+   "verifie"
+  ],
+  "section_de": {
+   "curseforge": "liens",
+   "categories": "classement",
+   "utilite": "classement",
+   "verifie": "classement"
+  },
+  "point": ".",
+  "champ_lien": "curseforge",
+  "champ_categories": "categories",
+  "champ_utilite": "utilite",
+  "champ_verifie": "verifie",
+  "motifs_lien": [
+   "^https://www%.curseforge%.com/wow/addons/[%w%-_]+/?$",
+   "^https://www%.curseforge%.com/projects/%d+/?$"
+  ],
+  "categories_max": 3,
+  "motif_verifie": "^%d%d%d%d%-%d%d%-%d%d$",
+  "motif_section": "^%[(.+)%]$",
+  "motif_champ_fiche": "^([%w_%.]+)%s*=%s*(.*)$",
+  "motif_cloture": "^```",
+  "cloture": "```",
+  "commentaire": "#",
+  "saut_ligne": "\\n",
+  "section_ouverte": "[",
+  "section_fermee": "]",
+  "egal_categorie": " = ",
+  "puce_numero": ". ",
+  "portee_sans_fiche": "sans_fiche",
+  "infos_toc": [
+   {
+    "id": "titre",
+    "meta": "Title"
+   },
+   {
+    "id": "version",
+    "meta": "Version"
+   },
+   {
+    "id": "auteur",
+    "meta": "Author"
+   },
+   {
+    "id": "notes",
+    "meta": "Notes"
+   },
+   {
+    "id": "interface",
+    "meta": "Interface"
+   },
+   {
+    "id": "curse",
+    "meta": "X-Curse-Project-ID"
+   }
+  ],
+  "meta_titre": "Title",
+  "meta_notes": "Notes",
+  "ia_regles": [
+   {
+    "id": "recherche",
+    "args": []
+   },
+   {
+    "id": "compat",
+    "args": [
+     "version",
+     "interface"
+    ]
+   },
+   {
+    "id": "textes",
+    "args": []
+   },
+   {
+    "id": "langues",
+    "args": []
+   },
+   {
+    "id": "liens",
+    "args": []
+   },
+   {
+    "id": "categories",
+    "args": []
+   },
+   {
+    "id": "utilite",
+    "args": []
+   },
+   {
+    "id": "verifie",
+    "args": [
+     "jour"
+    ]
+   },
+   {
+    "id": "garder",
+    "args": []
+   },
+   {
+    "id": "format",
+    "args": [
+     "entete",
+     "fin",
+     "saut"
+    ]
+   },
+   {
+    "id": "commentaire",
+    "args": [
+     "commentaire"
+    ]
+   }
+  ],
+  "fiche_vide": {
+   "type": "principal",
+   "categories": [],
+   "dependances": [],
+   "doublons": [],
+   "curseforge": "",
+   "utilite": "",
+   "verifie": ""
+  },
+  "familles": {
+   "reglages": [
+    "profils",
+    "liste",
+    "reglages",
+    "fiches.notes"
+   ],
+   "fiches": [
+    "fiches.importees"
+   ]
+  },
+  "famille_de": {
+   "reglages": "reglages",
+   "fiches": "fiches",
+   "origine": "fiches"
+  },
+  "prefixe_section_profil": "profil:",
+  "extrait_ligne": 40,
+  "portee_coches": "coches"
  }
 }

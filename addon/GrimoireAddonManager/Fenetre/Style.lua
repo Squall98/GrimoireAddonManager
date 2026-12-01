@@ -182,6 +182,39 @@ function S.bouton(parent, largeur, hauteur)
 	return b
 end
 
+-- Rend `cadre` déplaçable en tenant le clic gauche sur `zone` (la barre du haut, ou le cadre lui-même).
+-- Clic maintenu plutôt que « glisser » (OnDragStart) : c'est ce qui marche dans le jeu (comme la poignée de taille).
+function S.deplacable(zone, cadre, apres)
+	cadre:SetMovable(true)
+	zone:EnableMouse(true)
+	zone:SetScript("OnMouseDown", function(_, bouton)
+		if bouton ~= "LeftButton" then return end
+		cadre.en_deplacement = true
+		cadre:StartMoving()
+	end)
+	local function finir()
+		if not cadre.en_deplacement then return end
+		cadre.en_deplacement = nil
+		cadre:StopMovingOrSizing()
+		if apres then apres() end
+	end
+	zone:SetScript("OnMouseUp", finir)
+	zone:HookScript("OnHide", finir)
+end
+
+-- Échap ferme seulement cette fenêtre (celle du dessus), pas toutes les fenêtres du jeu d'un coup : la touche n'est pas
+-- transmise plus loin. Les autres touches passent normalement. En combat, le jeu interdit de retenir une touche : Échap
+-- retombe alors sur le comportement du jeu (UISpecialFrames : tout se ferme).
+function S.echapSeul(f)
+	f:EnableKeyboard(true)
+	if f.SetPropagateKeyboardInput then pcall(f.SetPropagateKeyboardInput, f, true) end
+	f:SetScript("OnKeyDown", function(self, touche)
+		local seul = touche == ui().touche_echap and not (InCombatLockdown and InCombatLockdown())
+		if self.SetPropagateKeyboardInput then pcall(self.SetPropagateKeyboardInput, self, not seul) end
+		if seul then self:Hide() end
+	end)
+end
+
 -- Case à cocher aux images du jeu.
 function S.case(parent)
 	local t = ui().textures

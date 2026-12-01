@@ -1,4 +1,4 @@
--- Sous-commandes de l'aide : antiseche (toutes les commandes) et visite (visite guidée) ; bouton « ? » de la fenêtre.
+-- Sous-commandes de l'aide : antiseche (toutes les commandes) et visite (visite guidée) ; bouton de l'antisèche (en-tête).
 local _, ns = ...
 local sous = ns.Commandes.sous
 local W = ns.AideFenetre
@@ -12,13 +12,17 @@ function sous.visite()
 	ns.Visite.demarrer()
 end
 
--- Petit bouton « ? » dans l'en-tête de la fenêtre principale ; renvoie le bouton pour y accrocher le suivant.
+-- Petit bouton de l'antisèche dans l'en-tête de la fenêtre principale : une icône du jeu qui évoque une liste
+-- (interface.aide.icone_entete), pas un « ? » qu'on prendrait pour l'aide ; renvoie le bouton pour y accrocher le suivant.
 function W.brancher(entete, ancre)
 	local d = ns.donnees.reglages.interface.aide
 	local b = ns.Style.bouton(entete, d.taille_bouton_entete, d.taille_bouton_entete)
 	W.boutonEntete = b
 	b:SetPoint("RIGHT", ancre, "LEFT", -d.ecart, 0)
-	b:Texte(ns.T("aide.bouton_entete"))
+	b.icone = b:CreateTexture(nil, "ARTWORK")
+	b.icone:SetPoint("TOPLEFT", b, "TOPLEFT", d.retrait_icone, -d.retrait_icone)
+	b.icone:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -d.retrait_icone, d.retrait_icone)
+	b.icone:SetTexture(d.icone_entete)
 	b:SetScript("OnClick", function() W.basculer() end)
 	b:HookScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")

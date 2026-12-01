@@ -198,11 +198,10 @@ function W.construire()
 	f:SetClampedToScreen(true)
 	f:SetMovable(true)
 	f:EnableMouse(true)
-	f:RegisterForDrag("LeftButton")
-	f:SetScript("OnDragStart", function(self) self:StartMoving() end)
-	f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+	S.deplacable(f, f)
 	S.fond(f, "fenetre")
 	table.insert(UISpecialFrames, d.nom_cadre)
+	S.echapSeul(f)
 
 	local m, ecart = d.marge, d.ecart
 	W.titre = S.texte(f, "titre")

@@ -333,9 +333,9 @@ T.test("fenêtre déplaçable et redimensionnable (bornes), taille et place gard
 	T.vrai(echap, "Échap la ferme")
 	-- déplacement
 	f.GetPoint = function() return "TOPLEFT", UIParent, "BOTTOMLEFT", 90, 650 end
-	f._scripts.OnDragStart(f)
+	f._scripts.OnMouseDown(f, "LeftButton")
 	T.vrai(f._deplace)
-	f._scripts.OnDragStop(f)
+	f._scripts.OnMouseUp(f, "LeftButton")
 	T.faux(f._deplace)
 	-- redimensionnement : la mise en page attend le tour suivant (jamais pendant le changement de taille)
 	W.poignee._scripts.OnMouseDown()
@@ -368,12 +368,17 @@ T.test("fenêtre déplaçable et redimensionnable (bornes), taille et place gard
 	T.sans_erreur()
 end)
 
-T.test("le « ? » de l'en-tête ouvre l'antisèche, en version complète comme en version mini", function(B)
+T.test("l'icône de l'en-tête ouvre l'antisèche, en version complète comme en version mini", function(B)
 	local ns = B.demarrer()
 	local F = ns.Fenetre
 	F.ouvrir()
 	T.vrai(F.boutonAide, "bouton présent")
-	T.eq(F.boutonAide.etiquette:GetText(), "?")
+	-- une icône du jeu (liste / parchemin) plutôt qu'un « ? » qu'on prendrait pour l'aide
+	T.eq(F.boutonAide.etiquette:GetText(), nil, "plus de « ? »")
+	T.eq(F.boutonAide.icone:GetTexture(), ns.donnees.reglages.interface.aide.icone_entete)
+	T.vrai(F.boutonAide.icone:GetTexture():find("^Interface\\Icons\\INV_"), "icône du jeu")
+	F.boutonAide._scripts.OnEnter(F.boutonAide)
+	T.vrai(GameTooltip.lignes[1]:find("Antisèche des commandes", 1, true), "infobulle : " .. tostring(GameTooltip.lignes[1]))
 	F.boutonAide:Click()
 	T.vrai(ns.AideFenetre.estOuverte())
 	F.boutonAide:Click()

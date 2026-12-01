@@ -103,12 +103,28 @@ def verifier_donnees():
         for dbl in f.get("doublons", []):
             if dbl not in fiches:
                 ko(f"fiche {nom} : doublon inconnu {dbl}")
+    conseils = lire_json(d + "/fiches/doublons.json").get("conseils", [])
+    ids = set()
     for dbl in doublons:
+        nom_paire = "/".join(dbl["entre"])
+        if len(dbl["entre"]) != 2:
+            ko(f"doublons.json : {nom_paire} : il faut exactement deux add-ons")
         for n in dbl["entre"]:
             if n not in fiches:
                 ko(f"doublons.json : {n} sans fiche")
-        if not dbl.get("fr") or not dbl.get("en"):
-            ko("doublons.json : texte manquant pour " + "/".join(dbl["entre"]))
+        if not dbl.get("id") or dbl["id"] in ids:
+            ko(f"doublons.json : {nom_paire} : id absent ou en double")
+        ids.add(dbl.get("id"))
+        if dbl.get("conseil") not in dbl["entre"] and dbl.get("conseil") not in conseils:
+            ko(f"doublons.json : {nom_paire} : conseil inconnu {dbl.get('conseil')}")
+        for lg in ("fr", "en"):
+            t = dbl.get(lg) or {}
+            for champ in ("texte", "pourquoi"):
+                if not t.get(champ):
+                    ko(f"doublons.json : {nom_paire} : {lg}.{champ} manquant")
+            for n in dbl["entre"]:
+                if not (t.get("plus") or {}).get(n):
+                    ko(f"doublons.json : {nom_paire} : {lg}.plus.{n} manquant")
     for pid, p in profils.items():
         for a in p["addons"]:
             if a not in fiches:
@@ -186,9 +202,12 @@ def verifier_anglais():
         if reste_de_francais(c["en"], cfg):
             ko(f"anglais : catégorie {cid} : {c['en']!r}")
     for dbl in lire_json(d + "/fiches/doublons.json")["doublons"]:
-        n += 1
-        if reste_de_francais(dbl["en"], cfg):
-            ko("anglais : doublons.json : " + dbl["en"][:60])
+        en = dbl["en"]
+        morceaux = [en["texte"], en["pourquoi"]] + list(en.get("plus", {}).values())
+        for v in morceaux:
+            n += 1
+            if reste_de_francais(v, cfg):
+                ko(f"anglais : doublons.json ({dbl.get('id')}) : {v[:60]!r}")
     for pid, p in lire_json(d + "/fiches/profils.json")["profils"].items():
         n += 1
         if reste_de_francais(p["nom"]["en"], cfg):
@@ -245,7 +264,7 @@ def verifier_options(textes):
     opt = lire_json(d + "/options.json")
     feuilles_defauts = set(feuilles(regl["defauts"]))
     vus = set()
-    n = 0
+    n = n_aide = 0
     for g in opt["groupes"]:
         if "opt.groupe." + g["id"] not in textes:
             ko("options : groupe sans texte : " + g["id"])
@@ -254,6 +273,9 @@ def verifier_options(textes):
             if el["type"] == "action":
                 if "opt.action." + el["action"] not in textes:
                     ko("options : action sans texte : " + el["action"])
+                if "opt.action." + el["action"] + ".aide" not in textes:
+                    ko("options : action sans texte d'aide (infobulle, wiki) : opt.action." + el["action"] + ".aide")
+                n_aide += 1
                 continue
             c = el["chemin"]
             if c in vus:
@@ -263,12 +285,17 @@ def verifier_options(textes):
                 ko("options : réglage inconnu : " + c)
             if "opt." + c not in textes:
                 ko("options : réglage sans texte : " + c)
+            if "opt." + c + ".aide" not in textes:
+                ko("options : réglage sans texte d'aide (infobulle, wiki) : opt." + c + ".aide")
+            n_aide += 1
+            if el.get("texte_valeur") and el["texte_valeur"] not in textes:
+                ko(f"options : texte de valeur absent : {c} = {el['texte_valeur']}")
             for v in el.get("choix", []):
                 if el["texte_choix"] % v not in textes:
                     ko(f"options : choix sans texte : {c} = {v}")
     for c in sorted(feuilles_defauts - vus - set(opt.get("exclus", {}))):
         ko("options : réglage absent des options (ni exclu) : " + c)
-    infos.append(f"options : {n} éléments, tous les réglages couverts (ou exclus avec raison)")
+    infos.append(f"options : {n} éléments, tous les réglages couverts (ou exclus avec raison), {n_aide} textes d'aide")
 
 
 # ------------------------------------------------------------------ 5. clés de texte utilisées par le code

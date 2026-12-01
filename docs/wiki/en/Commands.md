@@ -4,7 +4,7 @@
 
 `/gam`, `/maa` and `/mesaddons` all work the same (you can change them in the options). Words in French work too: `/gam aide` = `/gam help`.
 
-39 sub-commands, generated from the add-on's data.
+42 sub-commands, generated from the add-on's data.
 
 | Command | What it does |
 |---|---|
@@ -47,3 +47,6 @@
 | `/gam tour` | starts the guided tour of the window (5 bubbles) |
 | `/gam diag` | checks the uncertain points of the game (functions, images, settings) and records the result |
 | `/gam trace` | records where every part of the window is on each click (for debugging); type again to stop |
+| `/gam share` | opens Share profiles: pick the profiles to give a friend (and your personal backup), or paste the ones they send you (share export \| undo) |
+| `/gam ai` | opens Sheets by AI: a prompt to paste in an AI, then its sheet block to paste back here (ai prompt \| undo \| original) |
+| `/gam compare` | compares two duplicate add-ons (compare Name; compare list) |

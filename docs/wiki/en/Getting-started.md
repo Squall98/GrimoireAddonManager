@@ -30,7 +30,7 @@ Pick whichever you like:
 ## 🧭 First steps
 - Hover an add-on: a short summary appears. Click it: its full [sheet](Sheets.md) opens on the right.
 - Press **Profiles** at the top to switch a whole set of add-ons at once ([Profiles](Profiles.md)).
-- Press **?** at the top for the cheat sheet of every command; type `/gam tour` for the 5-bubble guided tour.
+- Click the parchment icon at the top for the cheat sheet of every command; type `/gam tour` for the 5-bubble guided tour.
 
 ![The guided tour](https://raw.githubusercontent.com/Squall98/GrimoireAddonManager/main/media/captures/gam-en-wiki-tour.png)
 *The guided tour shows the main parts of the window in 5 bubbles.*

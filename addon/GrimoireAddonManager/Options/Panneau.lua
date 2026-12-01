@@ -1,4 +1,5 @@
--- Panneau d'options : généré d'après le schéma (donnees/options.json), utilisé dans la fenêtre (volet) et dans la page du jeu.
+-- Panneau d'options : généré d'après le schéma (donnees/options.json), utilisé dans la fenêtre d'options (Options/Fenetre.lua)
+-- et dans la page du jeu. Choix = liste déroulante, grand nombre = curseur, petit nombre = − / +, survol = infobulle.
 local _, ns = ...
 local O = ns.Options
 local S = ns.Style
@@ -33,11 +34,53 @@ local function texteChoix(el, valeur)
 	return ns.T(string.format(el.texte_choix, tostring(valeur)))
 end
 
-local function suivant(el, actuel, sens)
-	local n = #el.choix
-	local i = 1
-	for k, v in ipairs(el.choix) do if v == actuel then i = k end end
-	return el.choix[(i - 1 + sens) % n + 1]
+-- Texte affiché pour la valeur d'un nombre (« 85 % » si le schéma donne `texte_valeur`).
+local function texteNombre(el, valeur)
+	if el.texte_valeur then return ns.T(el.texte_valeur, valeur) end
+	return tostring(valeur)
+end
+
+-- Un réglage numérique a un curseur s'il a beaucoup de pas (règle : interface.options.curseur.pas_min),
+-- sauf si le schéma le dit lui-même (`"curseur": true` ou `false`).
+function O.aCurseur(el)
+	if el.type ~= "nombre" then return false end
+	if el.curseur ~= nil then return el.curseur == true end
+	return (el.max - el.min) / el.pas > oc().curseur.pas_min
+end
+
+-- Valeur ramenée sur un pas du réglage et dans ses bornes.
+function O.borner(el, v)
+	v = el.min + math.floor((v - el.min) / el.pas + 0.5) * el.pas
+	return math.max(el.min, math.min(el.max, v))
+end
+
+------------------------------------------------------------------ infobulle d'une ligne
+-- Titre = nom de l'option ; texte = à quoi elle sert (opt.<chemin>.aide ou opt.action.<id>.aide) ; plage des nombres.
+function O.texteBulle(el)
+	if el.type == "action" then
+		return ns.T("opt.action." .. el.action), ns.T("opt.action." .. el.action .. ".aide")
+	end
+	local aide = ns.T("opt." .. el.chemin .. ".aide")
+	if el.type == "nombre" then
+		aide = aide .. "\n" .. ns.T("opt.bulle.plage", texteNombre(el, el.min), texteNombre(el, el.max), tostring(el.pas))
+	end
+	return ns.T("opt." .. el.chemin), aide
+end
+
+local function montrerBulle(ligne)
+	local b = oc().bulle
+	local titre, aide = O.texteBulle(ligne.el)
+	GameTooltip:SetOwner(ligne, b.ancre)
+	GameTooltip:ClearLines()
+	GameTooltip:AddLine(titre, S.couleur(b.couleur_titre))
+	GameTooltip:AddLine(aide, 1, 1, 1, true)
+	GameTooltip:Show()
+end
+
+-- La ligne et chacun de ses contrôles (qui prennent la souris) montrent la même infobulle.
+local function brancherBulle(ligne, cadre)
+	cadre:HookScript("OnEnter", function() montrerBulle(ligne) end)
+	cadre:HookScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
 ------------------------------------------------------------------ une ligne par type de réglage
@@ -53,20 +96,29 @@ function constructeurs.bool(ligne, el)
 	ligne.case:SetScript("OnClick", function(self)
 		O.definir(el.chemin, self:GetChecked() and true or false, el.apres)
 	end)
+	brancherBulle(ligne, ligne.case)
 	function ligne.maj()
 		ligne.case:SetChecked(ns.Reglages.lire(el.chemin) == true)
 		ligne.texte:SetText(ns.T("opt." .. el.chemin))
 	end
 end
 
+-- Choix : liste déroulante (Fenetre/Deroulant.lua) ; le choix actuel est coché, un clic applique sa suite.
+function O.entreesChoix(el)
+	local actuel, res = ns.Reglages.lire(el.chemin), {}
+	for _, v in ipairs(el.choix) do
+		res[#res + 1] = { id = v, coche = (v == actuel), texte = texteChoix(el, v),
+			action = function() O.definir(el.chemin, v, el.apres) end }
+	end
+	return res
+end
+
 function constructeurs.choix(ligne, el)
 	local o = oc()
-	ligne.bouton = S.bouton(ligne, o.largeur_controle, o.hauteur_bouton)
+	ligne.bouton = ns.Deroulant.creer(ligne, o.largeur_controle, o.hauteur_bouton,
+		function() return O.entreesChoix(el) end, function() ligne.maj() end)
 	ligne.bouton:SetPoint("RIGHT", ligne, "RIGHT", -o.retrait, 0)
-	ligne.bouton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	ligne.bouton:SetScript("OnClick", function(_, b)
-		O.definir(el.chemin, suivant(el, ns.Reglages.lire(el.chemin), b == "RightButton" and -1 or 1), el.apres)
-	end)
+	brancherBulle(ligne, ligne.bouton)
 	ligne.texte = etiquette(ligne)
 	ligne.texte:SetPoint("LEFT", ligne, "LEFT", o.retrait, 0)
 	ligne.texte:SetPoint("RIGHT", ligne.bouton, "LEFT", -8, 0)
@@ -76,7 +128,51 @@ function constructeurs.choix(ligne, el)
 	end
 end
 
+-- Grand nombre : curseur à glisser (pas et bornes du schéma), valeur écrite à sa droite ; l'effet suit en direct.
+local function curseur(ligne, el)
+	local o, c = oc(), oc().curseur
+	ligne.valeur = etiquette(ligne)
+	ligne.valeur:SetJustifyH("CENTER")
+	ligne.valeur:SetWidth(c.largeur_valeur)
+	ligne.valeur:SetPoint("RIGHT", ligne, "RIGHT", -o.retrait, 0)
+	local s = S.creerCadre("Slider", nil, ligne)
+	ligne.curseur = s
+	s:SetOrientation("HORIZONTAL")
+	s:SetSize(c.largeur, c.hauteur)
+	s:SetPoint("RIGHT", ligne.valeur, "LEFT", -4, 0)
+	if s.SetBackdrop then
+		s:SetBackdrop({ bgFile = c.fond, edgeFile = c.bord, tile = true, tileSize = c.taille_tuile, edgeSize = c.taille_bord,
+			insets = { left = c.retrait_h, right = c.retrait_h, top = c.retrait_v, bottom = c.retrait_v } })
+	end
+	s:SetThumbTexture(c.pouce)
+	local pouce = s.GetThumbTexture and s:GetThumbTexture()
+	if pouce and pouce.SetSize then pouce:SetSize(c.taille_pouce, c.taille_pouce) end
+	s:SetMinMaxValues(el.min, el.max)
+	s:SetValueStep(el.pas)
+	if s.SetObeyStepDistance then s:SetObeyStepDistance(true) end
+	s:EnableMouse(true)
+	s:SetScript("OnValueChanged", function(self, v)
+		if ligne.enMaj then return end
+		v = O.borner(el, tonumber(v) or el.min)
+		ligne.valeur:SetText(texteNombre(el, v))
+		if v ~= ns.Reglages.lire(el.chemin) then O.definir(el.chemin, v, el.apres) end
+	end)
+	brancherBulle(ligne, s)
+	ligne.texte = etiquette(ligne)
+	ligne.texte:SetPoint("LEFT", ligne, "LEFT", o.retrait, 0)
+	ligne.texte:SetPoint("RIGHT", s, "LEFT", -8, 0)
+	function ligne.maj()
+		local v = ns.Reglages.lire(el.chemin)
+		ligne.texte:SetText(ns.T("opt." .. el.chemin))
+		ligne.valeur:SetText(texteNombre(el, v))
+		ligne.enMaj = true
+		s:SetValue(v)
+		ligne.enMaj = false
+	end
+end
+
 function constructeurs.nombre(ligne, el)
+	if O.aCurseur(el) then return curseur(ligne, el) end
 	local o = oc()
 	ligne.plus = S.bouton(ligne, o.largeur_pas, o.hauteur_bouton)
 	ligne.plus:SetPoint("RIGHT", ligne, "RIGHT", -o.retrait, 0)
@@ -98,9 +194,11 @@ function constructeurs.nombre(ligne, el)
 	end
 	ligne.plus:SetScript("OnClick", function() pas(1) end)
 	ligne.moins:SetScript("OnClick", function() pas(-1) end)
+	brancherBulle(ligne, ligne.plus)
+	brancherBulle(ligne, ligne.moins)
 	function ligne.maj()
 		ligne.texte:SetText(ns.T("opt." .. el.chemin))
-		ligne.valeur:SetText(tostring(ns.Reglages.lire(el.chemin)))
+		ligne.valeur:SetText(texteNombre(el, ns.Reglages.lire(el.chemin)))
 	end
 end
 
@@ -123,6 +221,7 @@ function constructeurs.texte(ligne, el)
 		ligne.maj()
 	end)
 	ligne.champ:SetScript("OnEscapePressed", function(self) self:ClearFocus() ligne.maj() end)
+	brancherBulle(ligne, ligne.champ)
 	function ligne.maj()
 		ligne.texte:SetText(ns.T("opt." .. el.chemin))
 		ligne.champ:SetText(tostring(ns.Reglages.lire(el.chemin)))
@@ -148,6 +247,7 @@ function constructeurs.commandes(ligne, el)
 		ligne.maj()
 	end)
 	ligne.champ:SetScript("OnEscapePressed", function(self) self:ClearFocus() ligne.maj() end)
+	brancherBulle(ligne, ligne.champ)
 	function ligne.maj()
 		ligne.texte:SetText(ns.T("opt." .. el.chemin) .. " (" .. ns.T("opt.cmd.aide") .. ")")
 		ligne.champ:SetText(table.concat(ns.Reglages.lire(el.chemin), " "))
@@ -170,6 +270,7 @@ function constructeurs.action(ligne, el)
 		ligne.confirme = false
 		O.faireAction(el.action)
 	end)
+	brancherBulle(ligne, ligne.bouton)
 	function ligne.maj()
 		ligne.confirme = false
 		ligne.bouton:Texte(ns.T("opt.action." .. el.action))
@@ -180,7 +281,7 @@ end
 -- Construit le panneau dans `parent` : à gauche les onglets en colonne (donnees/options.json › onglets) et la case
 -- « réglages avancés » ; à droite la zone qui défile, avec une carte par groupe de l'onglet choisi. Sans la case,
 -- seuls les réglages de tous les jours sont montrés (les autres portent `avance` dans le schéma).
--- Renvoie { zone, lignes, rafraichir, montrer }.
+-- Renvoie { zone, lignes, rafraichir, montrer, actif }.
 function O.construire(parent, surRafraichir)
 	local d, o = ui(), oc()
 	local inst = { lignes = {}, cartes = {}, onglets = {}, actif = O.ongletActif }
@@ -247,8 +348,14 @@ function O.construire(parent, surRafraichir)
 			ligne.fond = ligne:CreateTexture(nil, "BACKGROUND", nil, 1)
 			ligne.fond:SetAllPoints(ligne)
 			ligne:EnableMouse(true)
-			ligne:SetScript("OnEnter", function(self) S.colorier(self.fond, "lueur") end)
-			ligne:SetScript("OnLeave", function(self) S.colorier(self.fond, "lueur", self.zebre and o.alpha_zebre or 0) end)
+			ligne:SetScript("OnEnter", function(self)
+				S.colorier(self.fond, "lueur")
+				montrerBulle(self)
+			end)
+			ligne:SetScript("OnLeave", function(self)
+				S.colorier(self.fond, "lueur", self.zebre and o.alpha_zebre or 0)
+				GameTooltip:Hide()
+			end)
 			constructeurs[el.type](ligne, el)
 			inst.lignes[#inst.lignes + 1] = ligne
 			carte.lignes[#carte.lignes + 1] = ligne
@@ -299,6 +406,7 @@ function O.construire(parent, surRafraichir)
 		end
 		zone.hauteur(y + o.marge)
 		zone.haut()
+		if inst.surMontrer then inst.surMontrer(inst.actif) end
 	end
 
 	function inst.rafraichir()
@@ -312,48 +420,4 @@ function O.construire(parent, surRafraichir)
 	inst.rafraichir()
 	inst.montrer(inst.actif)
 	return inst
-end
-
------------------------------------------------------------------- volet dans la fenêtre
-function O.construireVolet()
-	if O.volet then return end
-	local F, o = ns.Fenetre, oc()
-	F.construire()
-	local v = S.creerCadre("Frame", nil, F.corps)
-	O.volet = v
-	S.fond(v, "volet")
-	v:SetAllPoints(F.corps)
-	v:SetFrameLevel(F.corps:GetFrameLevel() + o.niveau_volet)
-	v:EnableMouse(true)
-	v.titre = S.texte(v, "titre")
-	v.titre:SetPoint("TOPLEFT", v, "TOPLEFT", o.marge + 4, -o.marge)
-	S.peindre(function() S.couleurTexte(v.titre, "dore_clair") end)
-	v.retour = S.bouton(v, o.largeur_retour, o.hauteur_bouton)
-	v.retour:SetPoint("TOPRIGHT", v, "TOPRIGHT", -(o.marge + 4), -o.marge)
-	v.retour:SetScript("OnClick", function() O.fermerVolet() end)
-	local interieur = CreateFrame("Frame", nil, v)
-	interieur:SetPoint("TOPLEFT", v, "TOPLEFT", o.marge, -(o.hauteur_titre + o.marge))
-	interieur:SetPoint("BOTTOMRIGHT", v, "BOTTOMRIGHT", -o.marge, o.marge)
-	O.instVolet = O.construire(interieur, function()
-		v.titre:SetText(ns.T("opt.titre"))
-		v.retour:Texte(ns.T("opt.retour"))
-	end)
-	v:SetScript("OnShow", function() O.instVolet.rafraichir() end)
-	v:Hide()
-end
-
-function O.ouvrirVolet()
-	ns.Fenetre.ouvrir()
-	O.construireVolet()
-	O.volet:Show()
-end
-
-function O.fermerVolet()
-	if O.volet then O.volet:Hide() end
-end
-
-function O.voletOuvert() return O.volet ~= nil and O.volet:IsShown() end
-
-function O.basculerVolet()
-	if O.voletOuvert() then O.fermerVolet() else O.ouvrirVolet() end
 end

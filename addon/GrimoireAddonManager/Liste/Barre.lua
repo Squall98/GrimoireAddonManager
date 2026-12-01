@@ -1,4 +1,4 @@
--- Barre au-dessus de la liste : champ de recherche, bouton de tri, bouton Options et puces de filtres rapides.
+-- Barre au-dessus de la liste : champ de recherche et listes déroulantes Filtre, Vue et Tri (Options est dans l'en-tête).
 local _, ns = ...
 local B = {}
 ns.Barre = B
@@ -100,13 +100,8 @@ function B.construire(parent)
 		if ns.Options.toutRafraichir then ns.Options.toutRafraichir() end
 	end
 
-	B.options = S.bouton(f, L.largeur_options, L.hauteur_champ)
-	B.options:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
-	B.options:SetScript("OnClick", function() ns.Options.basculerVolet() end)
-	infobulle(B.options, function() return ns.T("barre.options_aide") end)
-
 	B.tri = D.creer(f, L.largeur_bouton_tri, L.hauteur_champ, B.entreesTri, apres)
-	B.tri:SetPoint("RIGHT", B.options, "LEFT", -L.ecart, 0)
+	B.tri:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
 	infobulle(B.tri, function() return ns.T("barre.tri_aide") end)
 
 	B.vue = D.creer(f, L.largeur_bouton_vue, L.hauteur_champ, B.entreesVue, apres)
@@ -161,7 +156,7 @@ function B.majChamp()
 	if vide then B.indice:Show() B.effacer:Hide() else B.indice:Hide() B.effacer:Show() end
 end
 
--- Version mini : on garde la recherche, Filtre et Options (Vue et Tri restent dans les options) ; ne change que des
+-- Version mini : on garde la recherche et Filtre (Vue et Tri restent dans les options) ; ne change que des
 -- points d'attache au changement de mode, jamais pendant un redimensionnement.
 function B.disposer(mini)
 	if not B.cadre then return end
@@ -169,7 +164,11 @@ function B.disposer(mini)
 	B.vue:SetShown(not mini)
 	B.tri:SetShown(not mini)
 	B.filtreBouton:ClearAllPoints()
-	B.filtreBouton:SetPoint("RIGHT", mini and B.options or B.vue, "LEFT", -L.ecart, 0)
+	if mini then
+		B.filtreBouton:SetPoint("TOPRIGHT", B.cadre, "TOPRIGHT", 0, 0)
+	else
+		B.filtreBouton:SetPoint("RIGHT", B.vue, "LEFT", -L.ecart, 0)
+	end
 end
 
 -- Textes des trois listes déroulantes (la barre garde toujours la même hauteur).
@@ -179,7 +178,6 @@ function B.rafraichir()
 	B.vue:Texte(ns.T(ns.Reglages.lire("liste.grouper_tous") and "barre.vue_categories" or "barre.vue_liste"))
 	local f = R.filtre()
 	B.filtreBouton:Texte(ns.T("barre.filtre", ns.T("filtre.puce", ns.T("filtre." .. f), R.compter(f))))
-	B.options:Texte(ns.T("barre.options"))
 	B.majChamp()
 	B.lignes = 0
 end

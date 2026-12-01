@@ -73,6 +73,12 @@ function N.entrees(e)
 	if R.nouveau(e) or R.misAJour(e) or (R.erreurs[nom] or 0) > 0 then
 		ajouter(ns.T("menu.vu"), function() R.reconnaitre(nom) R.erreurs[nom] = nil end)
 	end
+	if ns.Comparer then
+		for _, bloc in ipairs(ns.Doublons.pairesDe(nom)) do
+			ajouter(ns.T("menu.comparer", ns.Doublons.titre(ns.Doublons.autre(bloc, nom))),
+				function() ns.Comparer.ouvrir(nom, bloc.id) end)
+		end
+	end
 	if ns.Profils then
 		ajouter(ns.T(ns.Profils.verrou(nom) and "menu.deverrouiller" or "menu.verrouiller"), function() ns.Profils.basculerVerrou(nom) end)
 	end

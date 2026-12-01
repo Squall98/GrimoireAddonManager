@@ -115,9 +115,9 @@ T.test("parchemin : la fiche complète d'un add-on, avec ses parties", function(
 	T.vrai(f.technique:GetText():find("Auteur : plusmouse"), "auteur")
 	T.vrai(f.technique:GetText():find("État : chargé"), "état")
 	T.vrai(f.technique:GetText():find("Utilité : confort"), "utilité")
-	T.eq(f.etDoublons:GetText(), "Doublons actifs")
+	T.eq(f.etDoublons:GetText(), "Doublons")
 	T.vrai(f.doublons:GetText():find("The Market") or f.doublons:GetText():find("Naowh"), "doublon nommé")
-	T.vrai(f.doublons:GetText():find("l'un ou l'autre suffit"), "explication du doublon")
+	T.vrai(f.doublons:GetText():find("Au choix"), "conseil du doublon")
 	T.sans_erreur()
 end)
 

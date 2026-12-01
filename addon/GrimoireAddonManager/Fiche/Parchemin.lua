@@ -150,7 +150,15 @@ local function pied(parent, rangee1, rangee2)
 		bouton(rangee1[1], 1, true, false)
 		bouton(rangee1[2], 1, false, true)
 	end
-	if rangee2 then bouton(rangee2[1], rangee1 and 2 or 1, true, true) end
+	if rangee2 then
+		local ligne = rangee1 and 2 or 1
+		if rangee2[2] then
+			bouton(rangee2[1], ligne, true, false)
+			bouton(rangee2[2], ligne, false, true)
+		else
+			bouton(rangee2[1], ligne, true, true)
+		end
+	end
 	return cadre, b
 end
 
@@ -179,6 +187,8 @@ function P.construire(panneau)
 	ajouter("badges", texte(contenu, "fiche_petit", "accent"))
 	ajouter("etSert", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
 	ajouter("resume", texte(contenu, "fiche", "parchemin_texte"))
+	ajouter("etDoublons", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
+	ajouter("doublons", texte(contenu, "fiche", "parchemin_texte"))
 	ajouter("etCommandes", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
 	ajouter("commandes", texte(contenu, "fiche", "parchemin_texte"))
 	ajouter("etRemarques", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
@@ -189,8 +199,6 @@ function P.construire(panneau)
 	ajouter("technique", texte(contenu, "fiche_petit", "parchemin_texte"))
 	ajouter("etDependances", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
 	ajouter("dependances", texte(contenu, "fiche", "parchemin_texte"))
-	ajouter("etDoublons", texte(contenu, "fiche_sous_titre", "parchemin_filet", d.ecart_titre))
-	ajouter("doublons", texte(contenu, "fiche", "parchemin_texte"))
 
 	-- sous la note : « Tout effacer » et « Annuler » (revient au texte d'avant la saisie)
 	local outils = CreateFrame("Frame", nil, contenu)
@@ -217,6 +225,19 @@ function P.construire(panneau)
 		P.majBadges()
 		empiler(P.zone, P.ordre)
 	end)
+	-- sous les doublons : « Comparer » ouvre la vue côte à côte (Doublons/Fenetre.lua)
+	local outilsDbl = CreateFrame("Frame", nil, contenu)
+	outilsDbl:SetHeight(d.hauteur_outils_note)
+	local comparer = S.bouton(outilsDbl, d.largeur_outil_comparer, d.hauteur_outils_note)
+	comparer:SetPoint("LEFT", outilsDbl, "LEFT", 0, 0)
+	comparer:SetScript("OnClick", function()
+		if P.selection and ns.Comparer then ns.Comparer.ouvrir(P.selection) end
+	end)
+	P.boutonComparer = comparer
+	local elOutilsDbl = { w = outilsDbl, hauteur = d.hauteur_outils_note, apres = d.ecart_bloc, id = "outilsDoublons" }
+	for i, el in ipairs(P.ordre) do
+		if el.id == "doublons" then table.insert(P.ordre, i + 1, elOutilsDbl) break end
+	end
 	local elOutils = { w = outils, hauteur = d.hauteur_outils_note, apres = d.ecart_bloc, id = "outilsNote" }
 	for i, el in ipairs(P.ordre) do
 		if el.id == "note" then table.insert(P.ordre, i + 1, elOutils) break end
@@ -242,11 +263,18 @@ function P.construire(panneau)
 	end)
 
 	-- boutons du bas
-	local cadre, b = pied(panneau, { "reglages", "curseforge" }, { "modifier" })
+	local cadre, b = pied(panneau, { "reglages", "curseforge" }, { "modifier", "ia" })
 	P.pied, P.boutons = cadre, b
 	b.reglages:SetScript("OnClick", P.cliquerReglages)
 	b.curseforge:SetScript("OnClick", P.montrerLien)
 	b.modifier:SetScript("OnClick", P.ouvrirEdition)
+	b.ia:SetScript("OnClick", function() if ns.FichesIA then ns.FichesIA.ouvrir({ addon = P.selection }) end end)
+	b.ia:HookScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_TOP")
+		GameTooltip:SetText(ns.T("bouton.ia_aide"), 1, 1, 1, 1, true)
+		GameTooltip:Show()
+	end)
+	b.ia:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
 	P.construireEdition(panneau)
 	P.construireLien(panneau)
@@ -290,6 +318,15 @@ function P.construireEdition(panneau)
 		ajouter("champ_" .. c, champ(zone.contenu, d.hauteur_champ_min, "parchemin_texte"))
 		v["champ_" .. c]:SetMaxLetters(ns.Reglages.lire("fiche.texte_max"))
 		v["champ_" .. c]:SetScript("OnTextChanged", function() if not P.occupe then empiler(zone, els) end end)
+		-- petit bouton « Tout effacer » à droite du titre du bloc
+		local eff = S.bouton(zone.contenu, d.largeur_effacer, d.hauteur_effacer)
+		eff:SetPoint("RIGHT", v["et_" .. c], "RIGHT", 0, 0)
+		eff:SetScript("OnClick", function()
+			v["champ_" .. c]:SetText("")
+			v["champ_" .. c]:SetFocus()
+			empiler(zone, els)
+		end)
+		v["effacer_" .. c] = eff
 	end
 	local _, b = pied(v, { "enregistrer", "fermer" }, { "retablir" })
 	v.boutons = b
@@ -404,6 +441,7 @@ function P.ouvrirEdition()
 	v.boutons.enregistrer:Texte(ns.T("bouton.enregistrer"))
 	v.boutons.fermer:Texte(ns.T("bouton.fermer"))
 	v.boutons.retablir:Texte(ns.T("bouton.retablir"))
+	for _, c in ipairs(FM.champs) do v["effacer_" .. c]:Texte(ns.T("bouton.effacer_champ")) end
 	v.boutons.retablir:Activer(FM.estModifiee(e.nom))
 	v:Show()
 	empiler(v.zone, v.elements)
@@ -480,6 +518,8 @@ function P.rafraichir(nom)
 		P.boutons.reglages:Texte(ns.T("bouton.reglages"))
 		P.boutons.curseforge:Texte(ns.T("bouton.curseforge"))
 		P.boutons.modifier:Texte(ns.T("bouton.modifier"))
+		P.boutons.ia:Texte(ns.T("bouton.ia"))
+		P.boutons.ia:Activer(true)
 		P.occupe = false
 		empiler(P.zone, P.ordre)
 		return
@@ -528,13 +568,24 @@ function P.rafraichir(nom)
 	for _, x in ipairs(deps) do lignes[#lignes + 1] = d.marque_liste .. " " .. ns.T("fiche.dep." .. x.etat, x.titre) end
 	etiquette("etDependances", "fiche.dependances", #lignes == 0)
 	remplir("dependances", liste(lignes))
-	local dbl = FM.partie("doublons") and FM.doublonsActifs(e) or {}
 	lignes = {}
-	for _, x in ipairs(dbl) do
-		lignes[#lignes + 1] = d.marque_liste .. " " .. (x.texte and ns.T("fiche.doublon_avec", x.titre, x.texte) or x.titre)
+	local paires = FM.partie("doublons") and ns.Doublons.pairesDe(e.nom) or {}
+	for _, bloc in ipairs(paires) do
+		lignes[#lignes + 1] = ns.Doublons.ligneCourte(bloc, e.nom)
+		lignes[#lignes + 1] = ns.Doublons.texte(bloc, "pourquoi")
+		if ns.Doublons.alerte(bloc) then lignes[#lignes + 1] = ns.T("doublon.alerte") end
+	end
+	for _, x in ipairs(FM.partie("doublons") and FM.doublonsActifs(e) or {}) do
+		local connu = false
+		for _, bloc in ipairs(paires) do if ns.Doublons.autre(bloc, e.nom) == x.nom then connu = true end end
+		if not connu then
+			lignes[#lignes + 1] = d.marque_liste .. " " .. (x.texte and ns.T("fiche.doublon_avec", x.titre, x.texte) or x.titre)
+		end
 	end
 	etiquette("etDoublons", "fiche.doublons", #lignes == 0)
 	remplir("doublons", liste(lignes))
+	P.el("outilsDoublons").vu = #paires > 0
+	P.boutonComparer:Texte(ns.T("bouton.comparer"))
 	-- boutons
 	local b = P.boutons
 	b.reglages:Texte(ns.T("bouton.reglages"))
@@ -543,6 +594,8 @@ function P.rafraichir(nom)
 	b.reglages:Activer(true)
 	b.curseforge:Activer(FM.lien(e) ~= "")
 	b.modifier:Activer(true)
+	b.ia:Texte(ns.T("bouton.ia"))
+	b.ia:Activer(true)
 	P.occupe = false
 	empiler(P.zone, P.ordre)
 	if change then P.zone.haut() end

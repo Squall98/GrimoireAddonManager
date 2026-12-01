@@ -59,7 +59,7 @@ function R.basculerEssai(nom, v) return bascule(stock().essais, nom, v) end
 function R.nouveau(e)
 	local s = amorcer()
 	if s.connus[e.nom] then return false end
-	if lire("liste.nouveau_sans_fiche") and e.fiche then return false end
+	if lire("liste.nouveau_sans_fiche") and ns.FicheModele.aFiche(e) then return false end
 	return true
 end
 
@@ -209,7 +209,11 @@ function R.badges(e)
 	si("erreur", (R.erreurs[e.nom] or 0) > 0)
 	si("nouveau", R.nouveau(e))
 	si("mis_a_jour", R.misAJour(e))
-	si("doublon", M.actif(e.nom) and #ns.FicheModele.doublonsActifs(e) > 0)
+	local doublonActif = M.actif(e.nom) and #ns.FicheModele.doublonsActifs(e) > 0
+	si("doublon", doublonActif)
+	if not doublonActif and lire("liste.badges.doublon") and #ns.Doublons.pairesDe(e.nom) > 0 then
+		res[#res + 1] = "doublon_connu"
+	end
 	si("essai", R.essai(e.nom))
 	si("verrou", ns.Profils and ns.Profils.verrou(e.nom))
 	si("desinstaller", R.aDesinstaller(e.nom))
@@ -223,8 +227,8 @@ local filtres = {
 	actives = function(e) return M.actif(e.nom) end,
 	desactivees = function(e) return not M.actif(e.nom) end,
 	perimes = function(e) return e.inutile end,
-	doublons = function(e) return #ns.FicheModele.doublonsActifs(e) > 0 end,
-	sans_fiche = function(e) return not e.fiche end,
+	doublons = function(e) return #ns.Doublons.pairesDe(e.nom) > 0 end,
+	sans_fiche = function(e) return not ns.FicheModele.aFiche(e) end,
 	favoris = function(e) return R.favori(e.nom) end,
 	a_desinstaller = function(e) return R.aDesinstaller(e.nom) end,
 	nouveaux = function(e) return R.nouveau(e) end,

@@ -18,7 +18,7 @@ Tout ce qui suit est généré depuis les fichiers de données de l'add-on. Les 
 | Taille de départ | Taille de la fenêtre à la première ouverture (tu peux ensuite tirer son coin en bas à droite). **Choix :** grande, moyenne, compacte. | grande | — |
 | Taille du texte | Rend tout le texte de la fenêtre plus petit ou plus grand. **Choix :** petite, normale, grande. | normale | — |
 | Police | Police de caractères de la fenêtre : celle du jeu, une gothique ou Cinzel. **Choix :** jeu, gothique, cinzel. | jeu | 🔧 oui |
-| Fond de la fenêtre (opacité) | Plus ou moins de transparence pour le fond de la fenêtre. **Choix :** opaque, 85 %, 70 %, transparent (50 %). | opaque | — |
+| Fond de la fenêtre (opacité) | Plus ou moins de transparence pour le fond de la fenêtre. (de 20 % à 100 %) | 100 % | — |
 | Version mini (liste seule) | Ne garde que la liste, pour cocher vite. Comme le bouton Version mini de l'en-tête. | ⬜ non | — |
 | Colonne des catégories repliée | Replie la colonne de gauche (catégories). Comme la flèche du bandeau. | ⬜ non | — |
 | Colonne de la fiche repliée | Replie la colonne de droite (la fiche). Comme la flèche du bandeau. | ⬜ non | — |
@@ -124,7 +124,7 @@ Tout ce qui suit est généré depuis les fichiers de données de l'add-on. Les 
 | Badge « Nouveau » | Badge pour un add-on qui vient d'arriver dans ton dossier AddOns. | ✅ oui | 🔧 oui |
 | Badge « Mis à jour » | Badge pour un add-on dont la version a changé depuis la dernière fois. | ✅ oui | 🔧 oui |
 | Badge « Erreur » | Badge pour un add-on qui a causé au moins une erreur Lua. | ✅ oui | 🔧 oui |
-| Badge « Doublon » | Badge quand un autre add-on allumé fait la même chose. | ✅ oui | 🔧 oui |
+| Badge « Doublon » | Badge sur chaque add-on qui a un doublon installé (« Doublon actif » quand les deux sont allumés). | ✅ oui | 🔧 oui |
 | Badge « Inutile » | Badge pour un add-on non prévu pour WoW Forever (grisé). | ✅ oui | 🔧 oui |
 | Badge « Essai » | Badge pour un add-on allumé pour cette session seulement. | ✅ oui | 🔧 oui |
 | Badge « À retirer » | Badge pour un add-on de ta liste « à retirer » (un pense-bête). | ✅ oui | 🔧 oui |
@@ -147,7 +147,7 @@ Tout ce qui suit est généré depuis les fichiers de données de l'add-on. Les 
 | Fiche : note perso | Montre la zone de ta note perso dans la fiche. | ✅ oui | — |
 | Fiche : technique | Montre la version, l'auteur, la mémoire et l'état. | ✅ oui | 🔧 oui |
 | Fiche : dépendances | Montre les add-ons dont celui-ci a besoin, et s'ils sont là et allumés. | ✅ oui | 🔧 oui |
-| Fiche : doublons | Montre les add-ons allumés qui font la même chose. | ✅ oui | 🔧 oui |
+| Fiche : doublons | Montre les doublons, l'add-on conseillé et pourquoi. | ✅ oui | 🔧 oui |
 | Fiche : badges | Montre les mêmes badges que sur la ligne. | ✅ oui | 🔧 oui |
 | Longueur d'une note | Longueur maximale d'une note perso, en signes. (de 100 à 5000) | 1000 | 🔧 oui |
 | Longueur d'un texte de fiche | Longueur maximale d'un texte quand tu modifies une fiche, en signes. (de 100 à 5000) | 800 | 🔧 oui |
@@ -169,6 +169,16 @@ Tout ce qui suit est généré depuis les fichiers de données de l'add-on. Les 
 | Profil proposé en donjon (nom) | Nom du profil proposé en donjon. | `donjon` | 🔧 oui |
 | Profil proposé en raid (nom) | Nom du profil proposé en raid. | `donjon` | 🔧 oui |
 | Profil proposé en champ de bataille (nom) | Nom du profil proposé en champ de bataille ou arène (vide = pas de proposition). | (vide) | 🔧 oui |
+
+### Partage et fiches par IA
+
+| Option | À quoi ça sert | Au départ | Avancée |
+|---|---|---|---|
+| Mettre les fiches actuelles dans le prompt | Met les fiches actuelles dans le prompt pour une IA, pour qu'elle les corrige au lieu de repartir de zéro. | ✅ oui | — |
+| Lignes montrées dans l'aperçu (au plus) | Au plus ce nombre de lignes dans l'aperçu d'un import (le reste est compté). (de 50 à 2000) | 400 | 🔧 oui |
+| Longueur d'un extrait dans l'aperçu (caractères) | Longueur des extraits ancien -> nouveau dans l'aperçu. (de 20 à 200) | 70 | 🔧 oui |
+| 🔘 Ouvrir Partager des profils | Ouvre la fenêtre Partager des profils : choisis les profils à donner à un ami, ou colle ceux qu'il t'envoie. | (bouton) | — |
+| 🔘 Ouvrir Fiches par IA | Ouvre la fenêtre Fiches par IA : un prompt à coller dans une IA, puis son bloc de fiches à recoller. | (bouton) | — |
 
 ### Actions rapides
 
